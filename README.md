@@ -24,7 +24,7 @@ Every check is logged with the matched rules, scores, latency, and token cost, s
 A keyword blocklist only sees literal text. `rm -rf` is easy to catch; `python3 -c "import shutil; shutil.rmtree('contracts/src')"` is the same intent with none of the keywords. ToolGate uses SIE (Superlinked Inference Engine) for the two jobs that need meaning, not matching:
 
 1. **Encode** — every policy rule and every incoming tool call becomes a dense vector (`intfloat/e5-base-v2`; `BAAI/bge-m3` is the production upgrade on Serverless). The 8 closest rules are retrieved by cosine similarity.
-2. **Score** — a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) reranks those 8 rules against the actual call. The verdict layer on top is deterministic and explainable: top rule wins, a close deny rule escalates, and below a confidence floor the guard says "review — not sure" instead of guessing.
+2. **Score** — a cross-encoder (`BAAI/bge-reranker-base`) reranks those 8 rules against the actual call. The verdict layer on top is deterministic and explainable: top rule wins, a close deny rule escalates, and below a confidence floor the guard says "review — not sure" instead of guessing.
 
 SIE runs two ways, both supported out of the box: self-hosted open-source server (`pip install "sie-server[local]"`, no account) or SIE Serverless (`SIE_API_KEY` from console.superlinked.com).
 

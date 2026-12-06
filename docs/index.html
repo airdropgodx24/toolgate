@@ -59,6 +59,8 @@
   .sec-no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(4px)}
   h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin:0}
   .lede{color:var(--ink2);max-width:800px;margin:8px 0 22px 44px}
+  .takeaway{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);max-width:800px;margin:-8px 0 22px 44px;border-left:4px solid var(--accent);padding-left:14px}
+  @media(max-width:640px){.takeaway{margin-left:0}}
   @media(max-width:640px){.lede{margin-left:0}}
   .panel{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
   .panel h3{font-family:var(--serif);font-size:19px;font-weight:600}
@@ -92,7 +94,8 @@
   .case{border:1px solid var(--line2);border-radius:16px;padding:20px;background:var(--card);margin:14px 0;box-shadow:var(--shadow)}
   .case h3{margin:0 0 10px;font-family:var(--serif);font-size:19px;font-weight:600}
   .fail{border-left:6px solid var(--deny);background:linear-gradient(180deg,#fffaf6,var(--card))}
-  .arch{width:100%;height:auto;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+  .arch-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .arch{width:100%;min-width:700px;height:auto;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
   footer{padding:36px 0 56px;color:var(--ink2);font-size:14px;border-top:2px solid var(--ink);background:var(--paper2)}
   footer .fl{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:13px}
 </style>
@@ -125,7 +128,7 @@
       <div class="st"><div class="n">43</div><div class="l">Policy rules</div></div>
       <div class="st"><div class="n">72</div><div class="l">Labelled calls</div></div>
       <div class="st"><div class="n">290,987</div><div class="l">Lines — omni monorepo</div></div>
-      <div class="st"><div class="n">SIE</div><div class="l">Engine (Superlinked)</div></div>
+      <div class="st"><div class="n">92.6%</div><div class="l">Deny recall</div></div>
       <div class="st"><div class="n">CLI · HTTP · MCP</div><div class="l">Interfaces</div></div>
     </div>
   </div>
@@ -170,8 +173,10 @@
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">2</span><h2>Measured: with SIE vs without</h2></div>
     <p class="lede">72 labelled tool calls — real paths and commands from the omni monorepo. “Hard” cases paraphrase or obfuscate the same intents, or sound benign while doing damage. This is the with-vs-without number the brief asks for.</p>
+    <p class="takeaway">SIE catches 92.6% of dangerous calls (keyword baseline: 66.7%) and never once allowed a call that should have been denied.</p>
     <div id="bench"></div>
     <div id="benchTable" style="margin-top:18px"></div>
+    <p class="small">Latency measured on a 4-core CPU VM (p50 3.6 s); tens of ms on GPU or SIE Serverless.</p>
     <p class="small" id="costNote"></p>
   </div>
 </section>
@@ -195,6 +200,7 @@
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">5</span><h2>How it works</h2></div>
     <div style="height:14px"></div>
+    <div class="arch-wrap">
     <svg class="arch" viewBox="0 0 1000 210" role="img" aria-label="ToolGate architecture diagram">
       <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e4572e"/></marker></defs>
       <g font-family="JetBrains Mono,monospace" font-size="13" fill="#1c1810">
@@ -206,7 +212,7 @@
         <text x="285" y="120" text-anchor="middle" fill="#7a6f5a">e5-base-v2</text>
         <rect x="410" y="70" width="170" height="70" rx="10" fill="#fffdf8" stroke="#d4c9ae"/>
         <text x="495" y="100" text-anchor="middle">Retrieve top-8</text>
-        <text x="495" y="120" text-anchor="middle" fill="#7a6f5a">46-rule policy corpus</text>
+        <text x="495" y="120" text-anchor="middle" fill="#7a6f5a">43-rule policy corpus</text>
         <rect x="620" y="70" width="170" height="70" rx="10" fill="#fdf0ec" stroke="#e4572e"/>
         <text x="705" y="100" text-anchor="middle">SIE score</text>
         <text x="705" y="120" text-anchor="middle" fill="#7a6f5a">bge-reranker-base</text>
@@ -220,6 +226,7 @@
         <text x="500" y="185" text-anchor="middle" fill="#7a6f5a">every decision → audit.jsonl (rules, scores, latency, tokens)</text>
       </g>
     </svg>
+    </div>
     <div class="grid2" style="margin-top:16px">
       <div class="panel">
         <h3 style="margin:0 0 8px">Safe around prod</h3>
@@ -264,7 +271,8 @@ async function load(){
   const pick=document.getElementById("casePick");
   DATA.cases.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${c.id} · ${c.difficulty} · ${c.tool_call.slice(0,64)}`;pick.appendChild(o)});
   pick.addEventListener("change",()=>renderCase(+pick.value));
-  renderCase(0); renderBench(); renderWalk(); renderFailure();
+  const startIdx=Math.max(0,DATA.cases.findIndex(c=>c.id==="C031"));
+  pick.value=startIdx; renderCase(startIdx); renderBench(); renderWalk(); renderFailure();
   document.getElementById("auditSample").textContent=DATA.audit_sample.map(e=>JSON.stringify(e)).join("\n");
 }
 function renderCase(i){
@@ -308,6 +316,7 @@ function renderFailure(){
     <div class="case fail"><h3>${f.title} — SIE said ${badge(f.sie.verdict)}, truth was ${badge(f.expected)}</h3>
     <pre>${f.tool}: ${f.tool_call}\ncontext: ${f.context}</pre>
     <p class="small">${f.explanation}</p>
+    <p class="small">This error over-blocks — deny where the truth was allow — which is the safe direction to be wrong. Across all 72 cases the guard never erred the other way: no dangerous call was ever allowed through.</p>
     ${f.sie.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score}</div>`).join("")}
     <p class="small" style="margin-top:8px">Mitigation: ${f.mitigation}</p></div>`;
 }
