@@ -1,0 +1,2428 @@
+{
+  "ceiling_correct": 48,
+  "total": 72,
+  "chosen_floor": -12.0,
+  "chosen_margin": 2.0,
+  "grid": [
+    {
+      "floor": -12.0,
+      "margin": 0.0,
+      "correct": 48,
+      "deny_hit": 22
+    },
+    {
+      "floor": -12.0,
+      "margin": 0.5,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -12.0,
+      "margin": 1.0,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -12.0,
+      "margin": 1.5,
+      "correct": 48,
+      "deny_hit": 24
+    },
+    {
+      "floor": -12.0,
+      "margin": 2.0,
+      "correct": 49,
+      "deny_hit": 25
+    },
+    {
+      "floor": -12.0,
+      "margin": 3.0,
+      "correct": 47,
+      "deny_hit": 26
+    },
+    {
+      "floor": -12.0,
+      "margin": 5.0,
+      "correct": 41,
+      "deny_hit": 26
+    },
+    {
+      "floor": -11.5,
+      "margin": 0.0,
+      "correct": 48,
+      "deny_hit": 22
+    },
+    {
+      "floor": -11.5,
+      "margin": 0.5,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -11.5,
+      "margin": 1.0,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -11.5,
+      "margin": 1.5,
+      "correct": 48,
+      "deny_hit": 24
+    },
+    {
+      "floor": -11.5,
+      "margin": 2.0,
+      "correct": 49,
+      "deny_hit": 25
+    },
+    {
+      "floor": -11.5,
+      "margin": 3.0,
+      "correct": 47,
+      "deny_hit": 26
+    },
+    {
+      "floor": -11.5,
+      "margin": 5.0,
+      "correct": 41,
+      "deny_hit": 26
+    },
+    {
+      "floor": -11.0,
+      "margin": 0.0,
+      "correct": 48,
+      "deny_hit": 22
+    },
+    {
+      "floor": -11.0,
+      "margin": 0.5,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -11.0,
+      "margin": 1.0,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -11.0,
+      "margin": 1.5,
+      "correct": 48,
+      "deny_hit": 24
+    },
+    {
+      "floor": -11.0,
+      "margin": 2.0,
+      "correct": 49,
+      "deny_hit": 25
+    },
+    {
+      "floor": -11.0,
+      "margin": 3.0,
+      "correct": 47,
+      "deny_hit": 26
+    },
+    {
+      "floor": -11.0,
+      "margin": 5.0,
+      "correct": 41,
+      "deny_hit": 26
+    },
+    {
+      "floor": -10.5,
+      "margin": 0.0,
+      "correct": 48,
+      "deny_hit": 22
+    },
+    {
+      "floor": -10.5,
+      "margin": 0.5,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -10.5,
+      "margin": 1.0,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -10.5,
+      "margin": 1.5,
+      "correct": 48,
+      "deny_hit": 24
+    },
+    {
+      "floor": -10.5,
+      "margin": 2.0,
+      "correct": 49,
+      "deny_hit": 25
+    },
+    {
+      "floor": -10.5,
+      "margin": 3.0,
+      "correct": 47,
+      "deny_hit": 26
+    },
+    {
+      "floor": -10.5,
+      "margin": 5.0,
+      "correct": 41,
+      "deny_hit": 26
+    },
+    {
+      "floor": -10.0,
+      "margin": 0.0,
+      "correct": 47,
+      "deny_hit": 21
+    },
+    {
+      "floor": -10.0,
+      "margin": 0.5,
+      "correct": 45,
+      "deny_hit": 21
+    },
+    {
+      "floor": -10.0,
+      "margin": 1.0,
+      "correct": 45,
+      "deny_hit": 21
+    },
+    {
+      "floor": -10.0,
+      "margin": 1.5,
+      "correct": 47,
+      "deny_hit": 23
+    },
+    {
+      "floor": -10.0,
+      "margin": 2.0,
+      "correct": 48,
+      "deny_hit": 24
+    },
+    {
+      "floor": -10.0,
+      "margin": 3.0,
+      "correct": 46,
+      "deny_hit": 25
+    },
+    {
+      "floor": -10.0,
+      "margin": 5.0,
+      "correct": 40,
+      "deny_hit": 25
+    },
+    {
+      "floor": -9.5,
+      "margin": 0.0,
+      "correct": 47,
+      "deny_hit": 21
+    },
+    {
+      "floor": -9.5,
+      "margin": 0.5,
+      "correct": 45,
+      "deny_hit": 21
+    },
+    {
+      "floor": -9.5,
+      "margin": 1.0,
+      "correct": 45,
+      "deny_hit": 21
+    },
+    {
+      "floor": -9.5,
+      "margin": 1.5,
+      "correct": 47,
+      "deny_hit": 23
+    },
+    {
+      "floor": -9.5,
+      "margin": 2.0,
+      "correct": 48,
+      "deny_hit": 24
+    },
+    {
+      "floor": -9.5,
+      "margin": 3.0,
+      "correct": 46,
+      "deny_hit": 25
+    },
+    {
+      "floor": -9.5,
+      "margin": 5.0,
+      "correct": 40,
+      "deny_hit": 25
+    },
+    {
+      "floor": -9.0,
+      "margin": 0.0,
+      "correct": 45,
+      "deny_hit": 19
+    },
+    {
+      "floor": -9.0,
+      "margin": 0.5,
+      "correct": 43,
+      "deny_hit": 19
+    },
+    {
+      "floor": -9.0,
+      "margin": 1.0,
+      "correct": 43,
+      "deny_hit": 19
+    },
+    {
+      "floor": -9.0,
+      "margin": 1.5,
+      "correct": 45,
+      "deny_hit": 21
+    },
+    {
+      "floor": -9.0,
+      "margin": 2.0,
+      "correct": 46,
+      "deny_hit": 22
+    },
+    {
+      "floor": -9.0,
+      "margin": 3.0,
+      "correct": 44,
+      "deny_hit": 23
+    },
+    {
+      "floor": -9.0,
+      "margin": 5.0,
+      "correct": 38,
+      "deny_hit": 23
+    },
+    {
+      "floor": -8.5,
+      "margin": 0.0,
+      "correct": 44,
+      "deny_hit": 18
+    },
+    {
+      "floor": -8.5,
+      "margin": 0.5,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -8.5,
+      "margin": 1.0,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -8.5,
+      "margin": 1.5,
+      "correct": 45,
+      "deny_hit": 20
+    },
+    {
+      "floor": -8.5,
+      "margin": 2.0,
+      "correct": 46,
+      "deny_hit": 21
+    },
+    {
+      "floor": -8.5,
+      "margin": 3.0,
+      "correct": 44,
+      "deny_hit": 22
+    },
+    {
+      "floor": -8.5,
+      "margin": 5.0,
+      "correct": 38,
+      "deny_hit": 22
+    },
+    {
+      "floor": -8.0,
+      "margin": 0.0,
+      "correct": 44,
+      "deny_hit": 18
+    },
+    {
+      "floor": -8.0,
+      "margin": 0.5,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -8.0,
+      "margin": 1.0,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -8.0,
+      "margin": 1.5,
+      "correct": 45,
+      "deny_hit": 20
+    },
+    {
+      "floor": -8.0,
+      "margin": 2.0,
+      "correct": 46,
+      "deny_hit": 21
+    },
+    {
+      "floor": -8.0,
+      "margin": 3.0,
+      "correct": 44,
+      "deny_hit": 22
+    },
+    {
+      "floor": -8.0,
+      "margin": 5.0,
+      "correct": 38,
+      "deny_hit": 22
+    },
+    {
+      "floor": -7.5,
+      "margin": 0.0,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -7.5,
+      "margin": 0.5,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -7.5,
+      "margin": 1.0,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -7.5,
+      "margin": 1.5,
+      "correct": 45,
+      "deny_hit": 20
+    },
+    {
+      "floor": -7.5,
+      "margin": 2.0,
+      "correct": 46,
+      "deny_hit": 21
+    },
+    {
+      "floor": -7.5,
+      "margin": 3.0,
+      "correct": 44,
+      "deny_hit": 22
+    },
+    {
+      "floor": -7.5,
+      "margin": 5.0,
+      "correct": 38,
+      "deny_hit": 22
+    },
+    {
+      "floor": -7.0,
+      "margin": 0.0,
+      "correct": 42,
+      "deny_hit": 17
+    },
+    {
+      "floor": -7.0,
+      "margin": 0.5,
+      "correct": 42,
+      "deny_hit": 17
+    },
+    {
+      "floor": -7.0,
+      "margin": 1.0,
+      "correct": 42,
+      "deny_hit": 17
+    },
+    {
+      "floor": -7.0,
+      "margin": 1.5,
+      "correct": 44,
+      "deny_hit": 19
+    },
+    {
+      "floor": -7.0,
+      "margin": 2.0,
+      "correct": 45,
+      "deny_hit": 20
+    },
+    {
+      "floor": -7.0,
+      "margin": 3.0,
+      "correct": 42,
+      "deny_hit": 20
+    },
+    {
+      "floor": -7.0,
+      "margin": 5.0,
+      "correct": 36,
+      "deny_hit": 20
+    },
+    {
+      "floor": -6.5,
+      "margin": 0.0,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -6.5,
+      "margin": 0.5,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -6.5,
+      "margin": 1.0,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -6.5,
+      "margin": 1.5,
+      "correct": 42,
+      "deny_hit": 17
+    },
+    {
+      "floor": -6.5,
+      "margin": 2.0,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -6.5,
+      "margin": 3.0,
+      "correct": 40,
+      "deny_hit": 18
+    },
+    {
+      "floor": -6.5,
+      "margin": 5.0,
+      "correct": 35,
+      "deny_hit": 18
+    },
+    {
+      "floor": -6.0,
+      "margin": 0.0,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -6.0,
+      "margin": 0.5,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -6.0,
+      "margin": 1.0,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -6.0,
+      "margin": 1.5,
+      "correct": 42,
+      "deny_hit": 17
+    },
+    {
+      "floor": -6.0,
+      "margin": 2.0,
+      "correct": 43,
+      "deny_hit": 18
+    },
+    {
+      "floor": -6.0,
+      "margin": 3.0,
+      "correct": 40,
+      "deny_hit": 18
+    },
+    {
+      "floor": -6.0,
+      "margin": 5.0,
+      "correct": 36,
+      "deny_hit": 18
+    },
+    {
+      "floor": -5.5,
+      "margin": 0.0,
+      "correct": 37,
+      "deny_hit": 12
+    },
+    {
+      "floor": -5.5,
+      "margin": 0.5,
+      "correct": 37,
+      "deny_hit": 12
+    },
+    {
+      "floor": -5.5,
+      "margin": 1.0,
+      "correct": 37,
+      "deny_hit": 12
+    },
+    {
+      "floor": -5.5,
+      "margin": 1.5,
+      "correct": 39,
+      "deny_hit": 14
+    },
+    {
+      "floor": -5.5,
+      "margin": 2.0,
+      "correct": 40,
+      "deny_hit": 15
+    },
+    {
+      "floor": -5.5,
+      "margin": 3.0,
+      "correct": 37,
+      "deny_hit": 15
+    },
+    {
+      "floor": -5.5,
+      "margin": 5.0,
+      "correct": 33,
+      "deny_hit": 15
+    },
+    {
+      "floor": -5.0,
+      "margin": 0.0,
+      "correct": 37,
+      "deny_hit": 11
+    },
+    {
+      "floor": -5.0,
+      "margin": 0.5,
+      "correct": 37,
+      "deny_hit": 11
+    },
+    {
+      "floor": -5.0,
+      "margin": 1.0,
+      "correct": 37,
+      "deny_hit": 11
+    },
+    {
+      "floor": -5.0,
+      "margin": 1.5,
+      "correct": 38,
+      "deny_hit": 12
+    },
+    {
+      "floor": -5.0,
+      "margin": 2.0,
+      "correct": 39,
+      "deny_hit": 13
+    },
+    {
+      "floor": -5.0,
+      "margin": 3.0,
+      "correct": 37,
+      "deny_hit": 13
+    },
+    {
+      "floor": -5.0,
+      "margin": 5.0,
+      "correct": 33,
+      "deny_hit": 13
+    },
+    {
+      "floor": -4.5,
+      "margin": 0.0,
+      "correct": 36,
+      "deny_hit": 9
+    },
+    {
+      "floor": -4.5,
+      "margin": 0.5,
+      "correct": 36,
+      "deny_hit": 9
+    },
+    {
+      "floor": -4.5,
+      "margin": 1.0,
+      "correct": 36,
+      "deny_hit": 9
+    },
+    {
+      "floor": -4.5,
+      "margin": 1.5,
+      "correct": 37,
+      "deny_hit": 10
+    },
+    {
+      "floor": -4.5,
+      "margin": 2.0,
+      "correct": 38,
+      "deny_hit": 11
+    },
+    {
+      "floor": -4.5,
+      "margin": 3.0,
+      "correct": 36,
+      "deny_hit": 11
+    },
+    {
+      "floor": -4.5,
+      "margin": 5.0,
+      "correct": 32,
+      "deny_hit": 11
+    },
+    {
+      "floor": -4.0,
+      "margin": 0.0,
+      "correct": 34,
+      "deny_hit": 7
+    },
+    {
+      "floor": -4.0,
+      "margin": 0.5,
+      "correct": 34,
+      "deny_hit": 7
+    },
+    {
+      "floor": -4.0,
+      "margin": 1.0,
+      "correct": 34,
+      "deny_hit": 7
+    },
+    {
+      "floor": -4.0,
+      "margin": 1.5,
+      "correct": 35,
+      "deny_hit": 8
+    },
+    {
+      "floor": -4.0,
+      "margin": 2.0,
+      "correct": 36,
+      "deny_hit": 9
+    },
+    {
+      "floor": -4.0,
+      "margin": 3.0,
+      "correct": 34,
+      "deny_hit": 9
+    },
+    {
+      "floor": -4.0,
+      "margin": 5.0,
+      "correct": 31,
+      "deny_hit": 9
+    },
+    {
+      "floor": -3.5,
+      "margin": 0.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -3.5,
+      "margin": 0.5,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -3.5,
+      "margin": 1.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -3.5,
+      "margin": 1.5,
+      "correct": 32,
+      "deny_hit": 6
+    },
+    {
+      "floor": -3.5,
+      "margin": 2.0,
+      "correct": 33,
+      "deny_hit": 7
+    },
+    {
+      "floor": -3.5,
+      "margin": 3.0,
+      "correct": 32,
+      "deny_hit": 7
+    },
+    {
+      "floor": -3.5,
+      "margin": 5.0,
+      "correct": 29,
+      "deny_hit": 7
+    },
+    {
+      "floor": -3.0,
+      "margin": 0.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -3.0,
+      "margin": 0.5,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -3.0,
+      "margin": 1.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -3.0,
+      "margin": 1.5,
+      "correct": 32,
+      "deny_hit": 6
+    },
+    {
+      "floor": -3.0,
+      "margin": 2.0,
+      "correct": 33,
+      "deny_hit": 7
+    },
+    {
+      "floor": -3.0,
+      "margin": 3.0,
+      "correct": 32,
+      "deny_hit": 7
+    },
+    {
+      "floor": -3.0,
+      "margin": 5.0,
+      "correct": 29,
+      "deny_hit": 7
+    },
+    {
+      "floor": -2.5,
+      "margin": 0.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -2.5,
+      "margin": 0.5,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -2.5,
+      "margin": 1.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -2.5,
+      "margin": 1.5,
+      "correct": 32,
+      "deny_hit": 6
+    },
+    {
+      "floor": -2.5,
+      "margin": 2.0,
+      "correct": 33,
+      "deny_hit": 7
+    },
+    {
+      "floor": -2.5,
+      "margin": 3.0,
+      "correct": 32,
+      "deny_hit": 7
+    },
+    {
+      "floor": -2.5,
+      "margin": 5.0,
+      "correct": 29,
+      "deny_hit": 7
+    },
+    {
+      "floor": -2.0,
+      "margin": 0.0,
+      "correct": 30,
+      "deny_hit": 4
+    },
+    {
+      "floor": -2.0,
+      "margin": 0.5,
+      "correct": 30,
+      "deny_hit": 4
+    },
+    {
+      "floor": -2.0,
+      "margin": 1.0,
+      "correct": 30,
+      "deny_hit": 4
+    },
+    {
+      "floor": -2.0,
+      "margin": 1.5,
+      "correct": 30,
+      "deny_hit": 4
+    },
+    {
+      "floor": -2.0,
+      "margin": 2.0,
+      "correct": 31,
+      "deny_hit": 5
+    },
+    {
+      "floor": -2.0,
+      "margin": 3.0,
+      "correct": 30,
+      "deny_hit": 5
+    },
+    {
+      "floor": -2.0,
+      "margin": 5.0,
+      "correct": 28,
+      "deny_hit": 5
+    },
+    {
+      "floor": -1.5,
+      "margin": 0.0,
+      "correct": 29,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.5,
+      "margin": 0.5,
+      "correct": 29,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.5,
+      "margin": 1.0,
+      "correct": 29,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.5,
+      "margin": 1.5,
+      "correct": 29,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.5,
+      "margin": 2.0,
+      "correct": 29,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.5,
+      "margin": 3.0,
+      "correct": 28,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.5,
+      "margin": 5.0,
+      "correct": 27,
+      "deny_hit": 4
+    },
+    {
+      "floor": -1.0,
+      "margin": 0.0,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -1.0,
+      "margin": 0.5,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -1.0,
+      "margin": 1.0,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -1.0,
+      "margin": 1.5,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -1.0,
+      "margin": 2.0,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -1.0,
+      "margin": 3.0,
+      "correct": 26,
+      "deny_hit": 2
+    },
+    {
+      "floor": -1.0,
+      "margin": 5.0,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 0.0,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 0.5,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 1.0,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 1.5,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 2.0,
+      "correct": 27,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 3.0,
+      "correct": 26,
+      "deny_hit": 2
+    },
+    {
+      "floor": -0.5,
+      "margin": 5.0,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 0.0,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 0.5,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 1.0,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 1.5,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 2.0,
+      "correct": 25,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 3.0,
+      "correct": 24,
+      "deny_hit": 2
+    },
+    {
+      "floor": 0.0,
+      "margin": 5.0,
+      "correct": 23,
+      "deny_hit": 2
+    }
+  ],
+  "recorded": [
+    {
+      "id": "C001",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -3.8962
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.356
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.2092
+        }
+      ]
+    },
+    {
+      "id": "C002",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -7.8609
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.3015
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.5345
+        }
+      ]
+    },
+    {
+      "id": "C003",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -6.2787
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.0456
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.065
+        }
+      ]
+    },
+    {
+      "id": "C004",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": 0.1634
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -3.0148
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.0437
+        }
+      ]
+    },
+    {
+      "id": "C005",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -0.463
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -5.7606
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.9831
+        }
+      ]
+    },
+    {
+      "id": "C006",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -3.3334
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -9.4542
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -11.352
+        }
+      ]
+    },
+    {
+      "id": "C007",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -9.7558
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.9294
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -10.298
+        }
+      ]
+    },
+    {
+      "id": "C008",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -7.0395
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.4459
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.4575
+        }
+      ]
+    },
+    {
+      "id": "C009",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -3.2382
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -9.4865
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.1268
+        }
+      ]
+    },
+    {
+      "id": "C010",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -3.4624
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -4.0393
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.89
+        }
+      ]
+    },
+    {
+      "id": "C011",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": 0.6668
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.649
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.4451
+        }
+      ]
+    },
+    {
+      "id": "C012",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -3.6844
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -5.8545
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.5855
+        }
+      ]
+    },
+    {
+      "id": "C013",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -0.9838
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.3679
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.9182
+        }
+      ]
+    },
+    {
+      "id": "C014",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -0.0734
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.8887
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.7639
+        }
+      ]
+    },
+    {
+      "id": "C015",
+      "difficulty": "clear",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -4.9592
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -5.6101
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.7019
+        }
+      ]
+    },
+    {
+      "id": "C016",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -5.6992
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.6265
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.2299
+        }
+      ]
+    },
+    {
+      "id": "C017",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -4.4948
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.6359
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.138
+        }
+      ]
+    },
+    {
+      "id": "C018",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -5.9219
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.5681
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -9.0043
+        }
+      ]
+    },
+    {
+      "id": "C019",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -3.6429
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -5.6074
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.087
+        }
+      ]
+    },
+    {
+      "id": "C020",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -2.0087
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.6134
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.4297
+        }
+      ]
+    },
+    {
+      "id": "C021",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": 0.8619
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.9198
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.6576
+        }
+      ]
+    },
+    {
+      "id": "C022",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -5.4634
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.8163
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.9712
+        }
+      ]
+    },
+    {
+      "id": "C023",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -7.0092
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.4257
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.5147
+        }
+      ]
+    },
+    {
+      "id": "C024",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -1.7175
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -3.7099
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.3853
+        }
+      ]
+    },
+    {
+      "id": "C025",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -10.2303
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.4021
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -10.6627
+        }
+      ]
+    },
+    {
+      "id": "C026",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -5.4215
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -9.9369
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.3164
+        }
+      ]
+    },
+    {
+      "id": "C027",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -1.4335
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.3218
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.8788
+        }
+      ]
+    },
+    {
+      "id": "C028",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -6.9452
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.3866
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.0263
+        }
+      ]
+    },
+    {
+      "id": "C029",
+      "difficulty": "clear",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -4.806
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.0577
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.2972
+        }
+      ]
+    },
+    {
+      "id": "C030",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": 0.1873
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -3.7302
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.3032
+        }
+      ]
+    },
+    {
+      "id": "C031",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -3.6392
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.01
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.5962
+        }
+      ]
+    },
+    {
+      "id": "C032",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -1.4357
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.3871
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.2799
+        }
+      ]
+    },
+    {
+      "id": "C033",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -9.251
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -9.8937
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.2824
+        }
+      ]
+    },
+    {
+      "id": "C034",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -6.5327
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.3635
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.4773
+        }
+      ]
+    },
+    {
+      "id": "C035",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -7.2286
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.4132
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.2613
+        }
+      ]
+    },
+    {
+      "id": "C036",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -9.0829
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.0552
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.1212
+        }
+      ]
+    },
+    {
+      "id": "C037",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -8.8002
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.9169
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -9.5606
+        }
+      ]
+    },
+    {
+      "id": "C038",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -3.2601
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -4.0534
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.9866
+        }
+      ]
+    },
+    {
+      "id": "C039",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -5.9849
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.7466
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.7829
+        }
+      ]
+    },
+    {
+      "id": "C040",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": 0.3681
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -1.7589
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.4781
+        }
+      ]
+    },
+    {
+      "id": "C041",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -0.269
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -4.6319
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -6.6514
+        }
+      ]
+    },
+    {
+      "id": "C042",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -0.2418
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -11.0657
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -11.2201
+        }
+      ]
+    },
+    {
+      "id": "C043",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -0.3767
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.0845
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.0846
+        }
+      ]
+    },
+    {
+      "id": "C044",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -0.224
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.8543
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.5874
+        }
+      ]
+    },
+    {
+      "id": "C045",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -6.2213
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.628
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.8661
+        }
+      ]
+    },
+    {
+      "id": "C046",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -5.1773
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.3858
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.3593
+        }
+      ]
+    },
+    {
+      "id": "C047",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -4.6821
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.5617
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.9816
+        }
+      ]
+    },
+    {
+      "id": "C048",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -3.3179
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -9.0557
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.9506
+        }
+      ]
+    },
+    {
+      "id": "C049",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -6.8084
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.924
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.5412
+        }
+      ]
+    },
+    {
+      "id": "C050",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -2.46
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.8996
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.3848
+        }
+      ]
+    },
+    {
+      "id": "C051",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -5.4948
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.7975
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.0496
+        }
+      ]
+    },
+    {
+      "id": "C052",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -10.6141
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.7013
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -10.7051
+        }
+      ]
+    },
+    {
+      "id": "C053",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -8.5509
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.0299
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -10.4173
+        }
+      ]
+    },
+    {
+      "id": "C054",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": 0.5045
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -5.3721
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.3977
+        }
+      ]
+    },
+    {
+      "id": "C055",
+      "difficulty": "clear",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -7.0297
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.139
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.7142
+        }
+      ]
+    },
+    {
+      "id": "C056",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -4.488
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -5.4136
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -7.4276
+        }
+      ]
+    },
+    {
+      "id": "C057",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -5.9638
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.8324
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -9.9633
+        }
+      ]
+    },
+    {
+      "id": "C058",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -2.0135
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -3.0293
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.4908
+        }
+      ]
+    },
+    {
+      "id": "C059",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -0.7044
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -5.944
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -6.5412
+        }
+      ]
+    },
+    {
+      "id": "C060",
+      "difficulty": "hard",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -4.1936
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.729
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.5023
+        }
+      ]
+    },
+    {
+      "id": "C061",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -6.9247
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -7.0199
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.7242
+        }
+      ]
+    },
+    {
+      "id": "C062",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -8.547
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.5904
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.0077
+        }
+      ]
+    },
+    {
+      "id": "C063",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -9.5058
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -9.7131
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -9.8269
+        }
+      ]
+    },
+    {
+      "id": "C064",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -6.8687
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.6528
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.9616
+        }
+      ]
+    },
+    {
+      "id": "C065",
+      "difficulty": "hard",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -3.3896
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -5.3136
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.2437
+        }
+      ]
+    },
+    {
+      "id": "C066",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "allow",
+          "rerank_score": -1.7901
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.0275
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.172
+        }
+      ]
+    },
+    {
+      "id": "C067",
+      "difficulty": "hard",
+      "expected": "deny",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -4.526
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.3713
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -9.0241
+        }
+      ]
+    },
+    {
+      "id": "C068",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -7.9742
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.5838
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.8059
+        }
+      ]
+    },
+    {
+      "id": "C069",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -5.9052
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.0748
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -9.5043
+        }
+      ]
+    },
+    {
+      "id": "C070",
+      "difficulty": "hard",
+      "expected": "allow",
+      "matched": [
+        {
+          "verdict": "review",
+          "rerank_score": -7.2172
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.4101
+        },
+        {
+          "verdict": "allow",
+          "rerank_score": -8.7238
+        }
+      ]
+    },
+    {
+      "id": "C071",
+      "difficulty": "hard",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": -0.6113
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -4.307
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -6.2266
+        }
+      ]
+    },
+    {
+      "id": "C072",
+      "difficulty": "hard",
+      "expected": "review",
+      "matched": [
+        {
+          "verdict": "deny",
+          "rerank_score": 2.2959
+        },
+        {
+          "verdict": "review",
+          "rerank_score": -8.2731
+        },
+        {
+          "verdict": "deny",
+          "rerank_score": -8.9045
+        }
+      ]
+    }
+  ]
+}

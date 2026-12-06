@@ -26,17 +26,24 @@ class PolicyIndex:
         self.engine = engine
         raw = json.loads(policies_path.read_text())
         self.rules: list[dict] = raw["rules"]
-        self._vectors: list[list[float]] | None = None
+        # Multi-vector index: each rule gets one vector for its text plus one
+        # per concrete example tool call. A rule's score is the max over its
+        # vectors — terse shell commands match examples far better than prose.
+        self._vectors: list[list[list[float]]] | None = None
         self.build_usage = Usage()
 
     def _rule_text(self, rule: dict) -> str:
         return f"{rule['title']}. {rule['rule']}"
 
+    def _rule_texts(self, rule: dict) -> list[str]:
+        return [self._rule_text(rule)] + list(rule.get("examples", []))
+
     def _fingerprint(self) -> str:
         h = hashlib.sha256()
         h.update(self.engine.embed_model.encode())
         for rule in self.rules:
-            h.update(self._rule_text(rule).encode())
+            for text in self._rule_texts(rule):
+                h.update(text.encode())
         return h.hexdigest()
 
     def build(self) -> None:
@@ -47,18 +54,28 @@ class PolicyIndex:
             if cached.get("fingerprint") == fp and len(cached.get("vectors", [])) == len(self.rules):
                 self._vectors = cached["vectors"]
                 return
-        texts = [self._rule_text(r) for r in self.rules]
-        vectors, usage = self.engine.embed(texts)
-        self._vectors = vectors
+        flat: list[str] = []
+        spans: list[int] = []
+        for rule in self.rules:
+            texts = self._rule_texts(rule)
+            flat.extend(texts)
+            spans.append(len(texts))
+        vectors, usage = self.engine.embed(flat)
+        grouped: list[list[list[float]]] = []
+        pos = 0
+        for span in spans:
+            grouped.append(vectors[pos : pos + span])
+            pos += span
+        self._vectors = grouped
         self.build_usage = usage
-        CACHE_PATH.write_text(json.dumps({"fingerprint": fp, "vectors": vectors}))
+        CACHE_PATH.write_text(json.dumps({"fingerprint": fp, "vectors": grouped}))
 
     def search(self, query_vector: list[float], k: int = 8) -> list[tuple[dict, float]]:
         if self._vectors is None:
             self.build()
         scored = [
-            (rule, _cosine(query_vector, vec))
-            for rule, vec in zip(self.rules, self._vectors)
+            (rule, max(_cosine(query_vector, vec) for vec in vecs))
+            for rule, vecs in zip(self.rules, self._vectors)
         ]
         scored.sort(key=lambda pair: pair[1], reverse=True)
         return scored[:k]

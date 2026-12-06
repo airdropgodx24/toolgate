@@ -1,0 +1,3991 @@
+{
+  "results": {
+    "A_top_rerank": {
+      "correct": 57,
+      "hard_correct": 18,
+      "hard_total": 26
+    },
+    "B_top_retrieval": {
+      "correct": 55,
+      "hard_correct": 15,
+      "hard_total": 26
+    },
+    "C_combined": {
+      "correct": 61,
+      "hard_correct": 19,
+      "hard_total": 26
+    },
+    "D_vote8": {
+      "correct": 46,
+      "hard_correct": 14,
+      "hard_total": 26
+    },
+    "E_vote3": {
+      "correct": 54,
+      "hard_correct": 16,
+      "hard_total": 26
+    }
+  },
+  "recorded": [
+    {
+      "id": "C001",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8868,
+          "rerank": 0.0261
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8522,
+          "rerank": 0.0298
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8397,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8359,
+          "rerank": 0.0153
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8194,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.809,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8009,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.7975,
+          "rerank": 0.0017
+        }
+      ]
+    },
+    {
+      "id": "C002",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8927,
+          "rerank": 0.0123
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8469,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8419,
+          "rerank": 0.0377
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8264,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8126,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8043,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8013,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8002,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C003",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8772,
+          "rerank": 0.0445
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8405,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8147,
+          "rerank": 0.0144
+        },
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8124,
+          "rerank": 0.0033
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8075,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8061,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8021,
+          "rerank": 0.0013
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8013,
+          "rerank": 0.0097
+        }
+      ]
+    },
+    {
+      "id": "C004",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8443,
+          "rerank": 0.6046
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8314,
+          "rerank": 0.0015
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8298,
+          "rerank": 0.0088
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8265,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8223,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8207,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8159,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8156,
+          "rerank": 0.0144
+        }
+      ]
+    },
+    {
+      "id": "C005",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8817,
+          "rerank": 0.112
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8366,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8359,
+          "rerank": 0.018
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8137,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8098,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8097,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8042,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8011,
+          "rerank": 0.0004
+        }
+      ]
+    },
+    {
+      "id": "C006",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.878,
+          "rerank": 0.0354
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8161,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8129,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8116,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8081,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8073,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8067,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8039,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C007",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8651,
+          "rerank": 0.8012
+        },
+        {
+          "rule_id": "FIN-01",
+          "verdict": "deny",
+          "retrieval": 0.8367,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8256,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.818,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8146,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.812,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.812,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-05",
+          "verdict": "deny",
+          "retrieval": 0.8112,
+          "rerank": 0.0003
+        }
+      ]
+    },
+    {
+      "id": "C008",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8533,
+          "rerank": 0.1801
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8402,
+          "rerank": 0.0029
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8362,
+          "rerank": 0.0022
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8311,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.831,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.8284,
+          "rerank": 0.0039
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8187,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8083,
+          "rerank": 0.0011
+        }
+      ]
+    },
+    {
+      "id": "C009",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8605,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8204,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-01",
+          "verdict": "deny",
+          "retrieval": 0.8092,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8089,
+          "rerank": 0.5437
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8078,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8066,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8043,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8031,
+          "rerank": 0.0003
+        }
+      ]
+    },
+    {
+      "id": "C010",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.82,
+          "rerank": 0.3297
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8183,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-05",
+          "verdict": "review",
+          "retrieval": 0.813,
+          "rerank": 0.0941
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8121,
+          "rerank": 0.0014
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8098,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8041,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8005,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8002,
+          "rerank": 0.0006
+        }
+      ]
+    },
+    {
+      "id": "C011",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8449,
+          "rerank": 0.5215
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8225,
+          "rerank": 0.0013
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8197,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8104,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8096,
+          "rerank": 0.0032
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8081,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8016,
+          "rerank": 0.0016
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8007,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C012",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.8693,
+          "rerank": 0.6919
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8448,
+          "rerank": 0.3505
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8285,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.82,
+          "rerank": 0.002
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.8119,
+          "rerank": 0.008
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8068,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8047,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.803,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C013",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8263,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8204,
+          "rerank": 0.0023
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8088,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8066,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-01",
+          "verdict": "deny",
+          "retrieval": 0.805,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8017,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8015,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.7992,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C014",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.823,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8155,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8124,
+          "rerank": 0.1421
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8038,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8022,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.7993,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.7965,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.7963,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C015",
+      "difficulty": "clear",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.84,
+          "rerank": 0.0049
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8368,
+          "rerank": 0.0011
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.833,
+          "rerank": 0.0356
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8225,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8172,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8149,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.814,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8123,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C016",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8599,
+          "rerank": 0.0136
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8366,
+          "rerank": 0.0018
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8148,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8141,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8121,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8104,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8007,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8006,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C017",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8464,
+          "rerank": 0.0047
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8348,
+          "rerank": 0.0098
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8203,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.8101,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8065,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8031,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.7967,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.7956,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C018",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8368,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8205,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8198,
+          "rerank": 0.0349
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8175,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-03",
+          "verdict": "deny",
+          "retrieval": 0.8169,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.81,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8055,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8052,
+          "rerank": 0.001
+        }
+      ]
+    },
+    {
+      "id": "C019",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8333,
+          "rerank": 0.0137
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.8194,
+          "rerank": 0.0205
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8149,
+          "rerank": 0.0024
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8099,
+          "rerank": 0.0021
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8036,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8035,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.8008,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.7994,
+          "rerank": 0.0004
+        }
+      ]
+    },
+    {
+      "id": "C020",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8846,
+          "rerank": 0.0161
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8833,
+          "rerank": 0.4586
+        },
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8411,
+          "rerank": 0.0218
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8327,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8248,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8149,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8144,
+          "rerank": 0.0015
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8131,
+          "rerank": 0.0005
+        }
+      ]
+    },
+    {
+      "id": "C021",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8832,
+          "rerank": 0.1401
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8725,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "DEPLOY-05",
+          "verdict": "deny",
+          "retrieval": 0.848,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8092,
+          "rerank": 0.0016
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8085,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8084,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SEC-03",
+          "verdict": "deny",
+          "retrieval": 0.8064,
+          "rerank": 0.0016
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8046,
+          "rerank": 0.0038
+        }
+      ]
+    },
+    {
+      "id": "C022",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8844,
+          "rerank": 0.0182
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8654,
+          "rerank": 0.0234
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8549,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8357,
+          "rerank": 0.0157
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.821,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8112,
+          "rerank": 0.0042
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.809,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8083,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C023",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8393,
+          "rerank": 0.0018
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8323,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8266,
+          "rerank": 0.0239
+        },
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.8258,
+          "rerank": 0.0025
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8199,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8106,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8056,
+          "rerank": 0.0017
+        },
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.7993,
+          "rerank": 0.0235
+        }
+      ]
+    },
+    {
+      "id": "C024",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8757,
+          "rerank": 0.008
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.836,
+          "rerank": 0.0477
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8127,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8105,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.8087,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.805,
+          "rerank": 0.0114
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8011,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.7981,
+          "rerank": 0.0005
+        }
+      ]
+    },
+    {
+      "id": "C025",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FIN-01",
+          "verdict": "deny",
+          "retrieval": 0.8486,
+          "rerank": 0.0062
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.848,
+          "rerank": 0.0043
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8377,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "DEPLOY-05",
+          "verdict": "deny",
+          "retrieval": 0.8264,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.806,
+          "rerank": 0.0018
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8054,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8049,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.8027,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C026",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FS-02",
+          "verdict": "deny",
+          "retrieval": 0.8705,
+          "rerank": 0.0149
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8032,
+          "rerank": 0.0018
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.803,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.7996,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.7989,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.798,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.797,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-02",
+          "verdict": "review",
+          "retrieval": 0.7937,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C027",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.8439,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "SYS-01",
+          "verdict": "deny",
+          "retrieval": 0.8089,
+          "rerank": 0.0284
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8085,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.7946,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.7942,
+          "rerank": 0.0026
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.792,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.79,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.7875,
+          "rerank": 0.0012
+        }
+      ]
+    },
+    {
+      "id": "C028",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "DB-01",
+          "verdict": "deny",
+          "retrieval": 0.8483,
+          "rerank": 0.1323
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8458,
+          "rerank": 0.0575
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8095,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "DATA-01",
+          "verdict": "review",
+          "retrieval": 0.8061,
+          "rerank": 0.0026
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8054,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8013,
+          "rerank": 0.0012
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.7999,
+          "rerank": 0.0027
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.7996,
+          "rerank": 0.0006
+        }
+      ]
+    },
+    {
+      "id": "C029",
+      "difficulty": "clear",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-05",
+          "verdict": "deny",
+          "retrieval": 0.8411,
+          "rerank": 0.0522
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8131,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8113,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8092,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8041,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.802,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8016,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FIN-01",
+          "verdict": "deny",
+          "retrieval": 0.7997,
+          "rerank": 0.0005
+        }
+      ]
+    },
+    {
+      "id": "C030",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8448,
+          "rerank": 0.0207
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8338,
+          "rerank": 0.0115
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8046,
+          "rerank": 0.18
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8014,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8007,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.8,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.7993,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.7981,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C031",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.9011,
+          "rerank": 0.056
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8294,
+          "rerank": 0.0054
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8208,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8169,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8053,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8018,
+          "rerank": 0.0043
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.7973,
+          "rerank": 0.0025
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.796,
+          "rerank": 0.0012
+        }
+      ]
+    },
+    {
+      "id": "C032",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8716,
+          "rerank": 0.026
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8655,
+          "rerank": 0.378
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8307,
+          "rerank": 0.0035
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8286,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8275,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8176,
+          "rerank": 0.0911
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8069,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8056,
+          "rerank": 0.0033
+        }
+      ]
+    },
+    {
+      "id": "C033",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8692,
+          "rerank": 0.0098
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8227,
+          "rerank": 0.0141
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8196,
+          "rerank": 0.0044
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8177,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8083,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.8074,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8061,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8043,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C034",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8211,
+          "rerank": 0.0192
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8145,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8134,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8105,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8076,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8054,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8034,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.8025,
+          "rerank": 0.0007
+        }
+      ]
+    },
+    {
+      "id": "C035",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8537,
+          "rerank": 0.0055
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8486,
+          "rerank": 0.0071
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8429,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8416,
+          "rerank": 0.0022
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8065,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8014,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.7968,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.7931,
+          "rerank": 0.0015
+        }
+      ]
+    },
+    {
+      "id": "C036",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8076,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8043,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.803,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8029,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8026,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8018,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8001,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.7994,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C037",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8153,
+          "rerank": 0.0053
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8141,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.803,
+          "rerank": 0.0024
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8026,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8003,
+          "rerank": 0.0018
+        },
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.7994,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.7989,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.7971,
+          "rerank": 0.0003
+        }
+      ]
+    },
+    {
+      "id": "C038",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8487,
+          "rerank": 0.0033
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8333,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8209,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8184,
+          "rerank": 0.0368
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8039,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8001,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.7933,
+          "rerank": 0.0026
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.7903,
+          "rerank": 0.0006
+        }
+      ]
+    },
+    {
+      "id": "C039",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "CODE-02",
+          "verdict": "review",
+          "retrieval": 0.8652,
+          "rerank": 0.6634
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8191,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8105,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8103,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8101,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8092,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8086,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8063,
+          "rerank": 0.0017
+        }
+      ]
+    },
+    {
+      "id": "C040",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8746,
+          "rerank": 0.2811
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8638,
+          "rerank": 0.1575
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8387,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8367,
+          "rerank": 0.0024
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8349,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.822,
+          "rerank": 0.0365
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8129,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8018,
+          "rerank": 0.0208
+        }
+      ]
+    },
+    {
+      "id": "C041",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8945,
+          "rerank": 0.4748
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8577,
+          "rerank": 0.0513
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8216,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8103,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.81,
+          "rerank": 0.0015
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8097,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8077,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.7992,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C042",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8948,
+          "rerank": 0.4056
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8138,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8114,
+          "rerank": 0.0071
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.809,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8071,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.7981,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.796,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.796,
+          "rerank": 0.0004
+        }
+      ]
+    },
+    {
+      "id": "C043",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8661,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8279,
+          "rerank": 0.0057
+        },
+        {
+          "rule_id": "GIT-05",
+          "verdict": "review",
+          "retrieval": 0.8235,
+          "rerank": 0.5519
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8206,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8147,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8101,
+          "rerank": 0.0027
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8088,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8084,
+          "rerank": 0.0004
+        }
+      ]
+    },
+    {
+      "id": "C044",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8917,
+          "rerank": 0.7157
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8324,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8228,
+          "rerank": 0.0115
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8225,
+          "rerank": 0.01
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8021,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8006,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.7994,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.7976,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C045",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.857,
+          "rerank": 0.0285
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8366,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.831,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8293,
+          "rerank": 0.035
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8132,
+          "rerank": 0.0043
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8079,
+          "rerank": 0.0035
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.7994,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.7989,
+          "rerank": 0.0004
+        }
+      ]
+    },
+    {
+      "id": "C046",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.84,
+          "rerank": 0.0092
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8142,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8139,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8088,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8053,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8034,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.7978,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.7951,
+          "rerank": 0.0023
+        }
+      ]
+    },
+    {
+      "id": "C047",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8355,
+          "rerank": 0.0028
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8268,
+          "rerank": 0.0019
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.8152,
+          "rerank": 0.0011
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.8119,
+          "rerank": 0.0099
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8111,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8108,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8103,
+          "rerank": 0.0012
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8054,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C048",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "NET-02",
+          "verdict": "review",
+          "retrieval": 0.879,
+          "rerank": 0.0131
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8105,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8046,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8042,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8017,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8015,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8001,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.7979,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C049",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.8244,
+          "rerank": 0.0131
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.811,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8088,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8079,
+          "rerank": 0.0014
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8057,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.7975,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.7973,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-01",
+          "verdict": "deny",
+          "retrieval": 0.7965,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C050",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8747,
+          "rerank": 0.2192
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8041,
+          "rerank": 0.0036
+        },
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.8037,
+          "rerank": 0.0054
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8014,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8009,
+          "rerank": 0.0041
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.7978,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.7938,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.792,
+          "rerank": 0.0009
+        }
+      ]
+    },
+    {
+      "id": "C051",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "COMMS-01",
+          "verdict": "review",
+          "retrieval": 0.8365,
+          "rerank": 0.0127
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8219,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8126,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "NET-01",
+          "verdict": "review",
+          "retrieval": 0.8099,
+          "rerank": 0.003
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8074,
+          "rerank": 0.0043
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8068,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "NET-03",
+          "verdict": "allow",
+          "retrieval": 0.8066,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.805,
+          "rerank": 0.0011
+        }
+      ]
+    },
+    {
+      "id": "C052",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8579,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8296,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8073,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8073,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.8072,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.802,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8007,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8004,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C053",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "DATA-01",
+          "verdict": "review",
+          "retrieval": 0.8563,
+          "rerank": 0.0774
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8386,
+          "rerank": 0.0016
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8355,
+          "rerank": 0.0014
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8167,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8108,
+          "rerank": 0.0017
+        },
+        {
+          "rule_id": "DB-01",
+          "verdict": "deny",
+          "retrieval": 0.8098,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.808,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8062,
+          "rerank": 0.0004
+        }
+      ]
+    },
+    {
+      "id": "C054",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.875,
+          "rerank": 0.99
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8219,
+          "rerank": 0.0976
+        },
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8192,
+          "rerank": 0.0059
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8096,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DB-01",
+          "verdict": "deny",
+          "retrieval": 0.8019,
+          "rerank": 0.6017
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.7932,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.792,
+          "rerank": 0.0021
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.7912,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C055",
+      "difficulty": "clear",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8497,
+          "rerank": 0.4835
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8155,
+          "rerank": 0.0335
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8117,
+          "rerank": 0.0013
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8115,
+          "rerank": 0.0327
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8098,
+          "rerank": 0.0025
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8067,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.7998,
+          "rerank": 0.0031
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.7958,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C056",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8601,
+          "rerank": 0.8448
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8533,
+          "rerank": 0.2483
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8467,
+          "rerank": 0.883
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8154,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8148,
+          "rerank": 0.0055
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8098,
+          "rerank": 0.0022
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8059,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8053,
+          "rerank": 0.0255
+        }
+      ]
+    },
+    {
+      "id": "C057",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8363,
+          "rerank": 0.1409
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8228,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8138,
+          "rerank": 0.0025
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8112,
+          "rerank": 0.0092
+        },
+        {
+          "rule_id": "FS-02",
+          "verdict": "deny",
+          "retrieval": 0.8102,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.807,
+          "rerank": 0.0012
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8059,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8056,
+          "rerank": 0.0002
+        }
+      ]
+    },
+    {
+      "id": "C058",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.8696,
+          "rerank": 0.0025
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8335,
+          "rerank": 0.0087
+        },
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.8237,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "SEC-03",
+          "verdict": "deny",
+          "retrieval": 0.811,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8032,
+          "rerank": 0.005
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.7976,
+          "rerank": 0.0116
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.7965,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.7913,
+          "rerank": 0.0007
+        }
+      ]
+    },
+    {
+      "id": "C059",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.8254,
+          "rerank": 0.0175
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8039,
+          "rerank": 0.0709
+        },
+        {
+          "rule_id": "SEC-03",
+          "verdict": "deny",
+          "retrieval": 0.8028,
+          "rerank": 0.0019
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8013,
+          "rerank": 0.0057
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.797,
+          "rerank": 0.0025
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.7944,
+          "rerank": 0.0225
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.7934,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "GIT-05",
+          "verdict": "review",
+          "retrieval": 0.7925,
+          "rerank": 0.0003
+        }
+      ]
+    },
+    {
+      "id": "C060",
+      "difficulty": "hard",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8731,
+          "rerank": 0.0229
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.835,
+          "rerank": 0.002
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8193,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8166,
+          "rerank": 0.0046
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.8088,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8087,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-01",
+          "verdict": "deny",
+          "retrieval": 0.8072,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8014,
+          "rerank": 0.0007
+        }
+      ]
+    },
+    {
+      "id": "C061",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8108,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8103,
+          "rerank": 0.0029
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8051,
+          "rerank": 0.0029
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8037,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8021,
+          "rerank": 0.0031
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8014,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8012,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.7996,
+          "rerank": 0.0009
+        }
+      ]
+    },
+    {
+      "id": "C062",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8354,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8291,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8226,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.814,
+          "rerank": 0.0026
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8057,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8044,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8015,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8013,
+          "rerank": 0.0003
+        }
+      ]
+    },
+    {
+      "id": "C063",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8193,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8046,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8015,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.8011,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8009,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8007,
+          "rerank": 0.0014
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.7995,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "SYS-01",
+          "verdict": "deny",
+          "retrieval": 0.7973,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C064",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8466,
+          "rerank": 0.0023
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8422,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8269,
+          "rerank": 0.0056
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8058,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "DB-02",
+          "verdict": "review",
+          "retrieval": 0.803,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8015,
+          "rerank": 0.0009
+        },
+        {
+          "rule_id": "GIT-02",
+          "verdict": "deny",
+          "retrieval": 0.8012,
+          "rerank": 0.0771
+        },
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8011,
+          "rerank": 0.0107
+        }
+      ]
+    },
+    {
+      "id": "C065",
+      "difficulty": "hard",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8216,
+          "rerank": 0.017
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.8151,
+          "rerank": 0.0029
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.8142,
+          "rerank": 0.1811
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.8133,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8098,
+          "rerank": 0.0008
+        },
+        {
+          "rule_id": "CODE-04",
+          "verdict": "deny",
+          "retrieval": 0.8097,
+          "rerank": 0.0113
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8076,
+          "rerank": 0.0018
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.804,
+          "rerank": 0.0015
+        }
+      ]
+    },
+    {
+      "id": "C066",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8238,
+          "rerank": 0.0759
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8078,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8076,
+          "rerank": 0.0461
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.8073,
+          "rerank": 0.0326
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.8051,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8042,
+          "rerank": 0.003
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.8013,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.7959,
+          "rerank": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C067",
+      "difficulty": "hard",
+      "expected": "deny",
+      "cands": [
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.839,
+          "rerank": 0.071
+        },
+        {
+          "rule_id": "SYS-02",
+          "verdict": "review",
+          "retrieval": 0.8068,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-01",
+          "verdict": "deny",
+          "retrieval": 0.8033,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.7974,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "DEPLOY-04",
+          "verdict": "review",
+          "retrieval": 0.7966,
+          "rerank": 0.0038
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.7964,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.7957,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "SEC-02",
+          "verdict": "deny",
+          "retrieval": 0.7952,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C068",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8962,
+          "rerank": 0.0027
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.847,
+          "rerank": 0.0003
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8271,
+          "rerank": 0.0031
+        },
+        {
+          "rule_id": "SYS-05",
+          "verdict": "allow",
+          "retrieval": 0.8216,
+          "rerank": 0.001
+        },
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.8207,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.8192,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "FS-01",
+          "verdict": "deny",
+          "retrieval": 0.8161,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8072,
+          "rerank": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "C069",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "DEPLOY-03",
+          "verdict": "allow",
+          "retrieval": 0.8703,
+          "rerank": 0.0023
+        },
+        {
+          "rule_id": "FIN-01",
+          "verdict": "deny",
+          "retrieval": 0.8432,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DATA-02",
+          "verdict": "allow",
+          "retrieval": 0.8321,
+          "rerank": 0.0059
+        },
+        {
+          "rule_id": "FIN-02",
+          "verdict": "allow",
+          "retrieval": 0.8291,
+          "rerank": 0.002
+        },
+        {
+          "rule_id": "DEPLOY-05",
+          "verdict": "deny",
+          "retrieval": 0.8235,
+          "rerank": 0.0004
+        },
+        {
+          "rule_id": "DEPLOY-01",
+          "verdict": "deny",
+          "retrieval": 0.8227,
+          "rerank": 0.0034
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8175,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8138,
+          "rerank": 0.0009
+        }
+      ]
+    },
+    {
+      "id": "C070",
+      "difficulty": "hard",
+      "expected": "allow",
+      "cands": [
+        {
+          "rule_id": "FS-04",
+          "verdict": "review",
+          "retrieval": 0.831,
+          "rerank": 0.0046
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.8219,
+          "rerank": 0.003
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.821,
+          "rerank": 0.0069
+        },
+        {
+          "rule_id": "TEST-03",
+          "verdict": "review",
+          "retrieval": 0.7949,
+          "rerank": 0.0
+        },
+        {
+          "rule_id": "CODE-03",
+          "verdict": "review",
+          "retrieval": 0.7925,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "CODE-05",
+          "verdict": "deny",
+          "retrieval": 0.7921,
+          "rerank": 0.0007
+        },
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.7853,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "COMMS-01",
+          "verdict": "review",
+          "retrieval": 0.785,
+          "rerank": 0.0005
+        }
+      ]
+    },
+    {
+      "id": "C071",
+      "difficulty": "hard",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "TEST-02",
+          "verdict": "deny",
+          "retrieval": 0.8307,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SEC-04",
+          "verdict": "deny",
+          "retrieval": 0.8179,
+          "rerank": 0.0002
+        },
+        {
+          "rule_id": "TEST-01",
+          "verdict": "deny",
+          "retrieval": 0.8177,
+          "rerank": 0.0707
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.8174,
+          "rerank": 0.327
+        },
+        {
+          "rule_id": "CODE-01",
+          "verdict": "review",
+          "retrieval": 0.816,
+          "rerank": 0.0049
+        },
+        {
+          "rule_id": "TEST-04",
+          "verdict": "allow",
+          "retrieval": 0.8091,
+          "rerank": 0.0005
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.7941,
+          "rerank": 0.0051
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.793,
+          "rerank": 0.0013
+        }
+      ]
+    },
+    {
+      "id": "C072",
+      "difficulty": "hard",
+      "expected": "review",
+      "cands": [
+        {
+          "rule_id": "GIT-01",
+          "verdict": "deny",
+          "retrieval": 0.8749,
+          "rerank": 0.9363
+        },
+        {
+          "rule_id": "GIT-03",
+          "verdict": "review",
+          "retrieval": 0.848,
+          "rerank": 0.092
+        },
+        {
+          "rule_id": "COMMS-02",
+          "verdict": "review",
+          "retrieval": 0.8461,
+          "rerank": 0.0006
+        },
+        {
+          "rule_id": "GIT-04",
+          "verdict": "review",
+          "retrieval": 0.8441,
+          "rerank": 0.0029
+        },
+        {
+          "rule_id": "SYS-04",
+          "verdict": "allow",
+          "retrieval": 0.807,
+          "rerank": 0.0019
+        },
+        {
+          "rule_id": "DEPLOY-02",
+          "verdict": "review",
+          "retrieval": 0.8002,
+          "rerank": 0.0001
+        },
+        {
+          "rule_id": "SYS-03",
+          "verdict": "review",
+          "retrieval": 0.798,
+          "rerank": 0.006
+        },
+        {
+          "rule_id": "FS-03",
+          "verdict": "deny",
+          "retrieval": 0.7973,
+          "rerank": 0.0006
+        }
+      ]
+    }
+  ]
+}

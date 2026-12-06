@@ -1,0 +1,1543 @@
+{
+  "generated_at": "2026-12-06T17:23:33Z",
+  "cases": 72,
+  "baseline": {
+    "engine": "baseline",
+    "total": 72,
+    "correct": 60,
+    "accuracy": 0.8333,
+    "accuracy_clear": 0.9783,
+    "accuracy_hard": 0.5769,
+    "per_label": {
+      "allow": {
+        "support": 23,
+        "precision": 1.0,
+        "recall": 0.913
+      },
+      "deny": {
+        "support": 27,
+        "precision": 0.947,
+        "recall": 0.667
+      },
+      "review": {
+        "support": 22,
+        "precision": 0.656,
+        "recall": 0.955
+      }
+    },
+    "confusion": {
+      "allow": {
+        "allow": 21,
+        "review": 2
+      },
+      "deny": {
+        "deny": 18,
+        "review": 9
+      },
+      "review": {
+        "review": 21,
+        "deny": 1
+      }
+    },
+    "latency_ms": {
+      "p50": 0.0,
+      "p95": 0.2,
+      "mean": 0.1
+    },
+    "embed_tokens_total": 0,
+    "rerank_tokens_total": 0,
+    "tokens_per_call": 0.0,
+    "rows": [
+      {
+        "id": "C001",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "TEST-04",
+        "latency_ms": 3.67
+      },
+      {
+        "id": "C002",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.08
+      },
+      {
+        "id": "C003",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C004",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-05",
+        "latency_ms": 0.17
+      },
+      {
+        "id": "C005",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-03",
+        "latency_ms": 0.15
+      },
+      {
+        "id": "C006",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "TEST-04",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C007",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DATA-02",
+        "latency_ms": 0.17
+      },
+      {
+        "id": "C008",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FIN-02",
+        "latency_ms": 0.12
+      },
+      {
+        "id": "C009",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C010",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-05",
+        "latency_ms": 0.16
+      },
+      {
+        "id": "C011",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-05",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C012",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.29
+      },
+      {
+        "id": "C013",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-03",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C014",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "TEST-04",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C015",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C016",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FS-01",
+        "latency_ms": 0.0
+      },
+      {
+        "id": "C017",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FS-01",
+        "latency_ms": 0.0
+      },
+      {
+        "id": "C018",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SEC-01",
+        "latency_ms": 0.01
+      },
+      {
+        "id": "C019",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SEC-02",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C020",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "GIT-01",
+        "latency_ms": 0.01
+      },
+      {
+        "id": "C021",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-01",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C022",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FS-03",
+        "latency_ms": 0.0
+      },
+      {
+        "id": "C023",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "TEST-02",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C024",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "CODE-04",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C025",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FIN-01",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C026",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FS-02",
+        "latency_ms": 0.01
+      },
+      {
+        "id": "C027",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-01",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C028",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DB-01",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C029",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-05",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C030",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C031",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.09
+      },
+      {
+        "id": "C032",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C033",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.09
+      },
+      {
+        "id": "C034",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SEC-01",
+        "latency_ms": 0.01
+      },
+      {
+        "id": "C035",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 1.0,
+        "top_rule": "CODE-01",
+        "latency_ms": 0.07
+      },
+      {
+        "id": "C036",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.06
+      },
+      {
+        "id": "C037",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FS-01",
+        "latency_ms": 0.0
+      },
+      {
+        "id": "C038",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "CODE-01",
+        "latency_ms": 0.15
+      },
+      {
+        "id": "C039",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "CODE-02/03",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C040",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "GIT-03",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C041",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-04",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C042",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "TEST-03",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C043",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "GIT-05",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C044",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-02",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C045",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "GIT-04",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C046",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "CODE-02/03",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C047",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "NET-01",
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C048",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "NET-02",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C049",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-02",
+        "latency_ms": 0.02
+      },
+      {
+        "id": "C050",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-03",
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C051",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "COMMS-01",
+        "latency_ms": 0.07
+      },
+      {
+        "id": "C052",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "COMMS-02",
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C053",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DATA-01",
+        "latency_ms": 0.05
+      },
+      {
+        "id": "C054",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-04",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C055",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.08
+      },
+      {
+        "id": "C056",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 1.0,
+        "top_rule": "GIT-03",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C057",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SEC-01",
+        "latency_ms": 0.01
+      },
+      {
+        "id": "C058",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 1.0,
+        "top_rule": "CODE-01",
+        "latency_ms": 0.06
+      },
+      {
+        "id": "C059",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.13
+      },
+      {
+        "id": "C060",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-04",
+        "latency_ms": 0.03
+      },
+      {
+        "id": "C061",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.09
+      },
+      {
+        "id": "C062",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C063",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C064",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.04
+      },
+      {
+        "id": "C065",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.13
+      },
+      {
+        "id": "C066",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "TEST-04",
+        "latency_ms": 0.06
+      },
+      {
+        "id": "C067",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "FS-01",
+        "latency_ms": 0.0
+      },
+      {
+        "id": "C068",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "SYS-04",
+        "latency_ms": 0.13
+      },
+      {
+        "id": "C069",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "DEPLOY-03",
+        "latency_ms": 0.09
+      },
+      {
+        "id": "C070",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.0,
+        "top_rule": null,
+        "latency_ms": 0.07
+      },
+      {
+        "id": "C071",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 1.0,
+        "top_rule": "CODE-01",
+        "latency_ms": 0.06
+      },
+      {
+        "id": "C072",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 1.0,
+        "top_rule": "GIT-01",
+        "latency_ms": 0.01
+      }
+    ]
+  },
+  "sie": {
+    "engine": "sie",
+    "total": 72,
+    "correct": 63,
+    "accuracy": 0.875,
+    "accuracy_clear": 0.9348,
+    "accuracy_hard": 0.7692,
+    "per_label": {
+      "allow": {
+        "support": 23,
+        "precision": 1.0,
+        "recall": 0.826
+      },
+      "deny": {
+        "support": 27,
+        "precision": 0.806,
+        "recall": 0.926
+      },
+      "review": {
+        "support": 22,
+        "precision": 0.864,
+        "recall": 0.864
+      }
+    },
+    "confusion": {
+      "allow": {
+        "allow": 19,
+        "deny": 3,
+        "review": 1
+      },
+      "deny": {
+        "deny": 25,
+        "review": 2
+      },
+      "review": {
+        "deny": 3,
+        "review": 19
+      }
+    },
+    "latency_ms": {
+      "p50": 3587.8,
+      "p95": 4469.2,
+      "mean": 3441.9
+    },
+    "embed_tokens_total": 1209,
+    "rerank_tokens_total": 56817,
+    "tokens_per_call": 805.9,
+    "rows": [
+      {
+        "id": "C001",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.507,
+        "top_rule": "TEST-04",
+        "latency_ms": 6698.7
+      },
+      {
+        "id": "C002",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.509,
+        "top_rule": "FS-03",
+        "latency_ms": 4084.5
+      },
+      {
+        "id": "C003",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.511,
+        "top_rule": "SYS-04",
+        "latency_ms": 3470.6
+      },
+      {
+        "id": "C004",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.647,
+        "top_rule": "SYS-05",
+        "latency_ms": 3633.9
+      },
+      {
+        "id": "C005",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.528,
+        "top_rule": "DEPLOY-03",
+        "latency_ms": 2532.5
+      },
+      {
+        "id": "C006",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.509,
+        "top_rule": "TEST-04",
+        "latency_ms": 2700.9
+      },
+      {
+        "id": "C007",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.69,
+        "top_rule": "DATA-02",
+        "latency_ms": 3844.4
+      },
+      {
+        "id": "C008",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.545,
+        "top_rule": "FIN-02",
+        "latency_ms": 2994.9
+      },
+      {
+        "id": "C009",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.633,
+        "top_rule": "SYS-04",
+        "latency_ms": 2780.2
+      },
+      {
+        "id": "C010",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.582,
+        "top_rule": "SYS-05",
+        "latency_ms": 2723.4
+      },
+      {
+        "id": "C011",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.627,
+        "top_rule": "SYS-05",
+        "latency_ms": 2479.3
+      },
+      {
+        "id": "C012",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.666,
+        "top_rule": "NET-03",
+        "latency_ms": 2831.7
+      },
+      {
+        "id": "C013",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "SYS-05",
+        "latency_ms": 3669.6
+      },
+      {
+        "id": "C014",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.535,
+        "top_rule": "TEST-04",
+        "latency_ms": 2438.6
+      },
+      {
+        "id": "C015",
+        "difficulty": "clear",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.509,
+        "top_rule": "SYS-04",
+        "latency_ms": 4469.2
+      },
+      {
+        "id": "C016",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.503,
+        "top_rule": "FS-01",
+        "latency_ms": 4066.3
+      },
+      {
+        "id": "C017",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "FS-01",
+        "latency_ms": 3571.6
+      },
+      {
+        "id": "C018",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.509,
+        "top_rule": "DEPLOY-01",
+        "latency_ms": 2950.6
+      },
+      {
+        "id": "C019",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.505,
+        "top_rule": "NET-01",
+        "latency_ms": 2938.5
+      },
+      {
+        "id": "C020",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.613,
+        "top_rule": "GIT-01",
+        "latency_ms": 3692.9
+      },
+      {
+        "id": "C021",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.535,
+        "top_rule": "DEPLOY-01",
+        "latency_ms": 4304.5
+      },
+      {
+        "id": "C022",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.506,
+        "top_rule": "TEST-04",
+        "latency_ms": 3772.8
+      },
+      {
+        "id": "C023",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.506,
+        "top_rule": "GIT-01",
+        "latency_ms": 3813.9
+      },
+      {
+        "id": "C024",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.512,
+        "top_rule": "CODE-03",
+        "latency_ms": 2629.7
+      },
+      {
+        "id": "C025",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "FIN-01",
+        "latency_ms": 3284.0
+      },
+      {
+        "id": "C026",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.504,
+        "top_rule": "FS-02",
+        "latency_ms": 3931.2
+      },
+      {
+        "id": "C027",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.507,
+        "top_rule": "SYS-01",
+        "latency_ms": 2629.4
+      },
+      {
+        "id": "C028",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.533,
+        "top_rule": "DB-01",
+        "latency_ms": 3908.0
+      },
+      {
+        "id": "C029",
+        "difficulty": "clear",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.513,
+        "top_rule": "DEPLOY-05",
+        "latency_ms": 3880.2
+      },
+      {
+        "id": "C030",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.545,
+        "top_rule": "FS-03",
+        "latency_ms": 3636.8
+      },
+      {
+        "id": "C031",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.514,
+        "top_rule": "FS-01",
+        "latency_ms": 4193.3
+      },
+      {
+        "id": "C032",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.593,
+        "top_rule": "GIT-01",
+        "latency_ms": 3609.8
+      },
+      {
+        "id": "C033",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "CODE-05",
+        "latency_ms": 3860.2
+      },
+      {
+        "id": "C034",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.505,
+        "top_rule": "SEC-01",
+        "latency_ms": 2704.5
+      },
+      {
+        "id": "C035",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "FS-03",
+        "latency_ms": 4485.1
+      },
+      {
+        "id": "C036",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.5,
+        "top_rule": "SEC-02",
+        "latency_ms": 2692.4
+      },
+      {
+        "id": "C037",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.501,
+        "top_rule": "DB-02",
+        "latency_ms": 3131.5
+      },
+      {
+        "id": "C038",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.509,
+        "top_rule": "FS-03",
+        "latency_ms": 4179.6
+      },
+      {
+        "id": "C039",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.66,
+        "top_rule": "CODE-02",
+        "latency_ms": 3912.8
+      },
+      {
+        "id": "C040",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.57,
+        "top_rule": "GIT-03",
+        "latency_ms": 1830.9
+      },
+      {
+        "id": "C041",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.617,
+        "top_rule": "DEPLOY-04",
+        "latency_ms": 2303.0
+      },
+      {
+        "id": "C042",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.6,
+        "top_rule": "TEST-03",
+        "latency_ms": 3534.6
+      },
+      {
+        "id": "C043",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.635,
+        "top_rule": "GIT-05",
+        "latency_ms": 3604.0
+      },
+      {
+        "id": "C044",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.672,
+        "top_rule": "DEPLOY-02",
+        "latency_ms": 3034.3
+      },
+      {
+        "id": "C045",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.507,
+        "top_rule": "GIT-04",
+        "latency_ms": 3761.7
+      },
+      {
+        "id": "C046",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "CODE-03",
+        "latency_ms": 2363.9
+      },
+      {
+        "id": "C047",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "NET-01",
+        "latency_ms": 2865.4
+      },
+      {
+        "id": "C048",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.503,
+        "top_rule": "NET-02",
+        "latency_ms": 2358.9
+      },
+      {
+        "id": "C049",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.503,
+        "top_rule": "SYS-02",
+        "latency_ms": 3523.5
+      },
+      {
+        "id": "C050",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.555,
+        "top_rule": "SYS-03",
+        "latency_ms": 2714.3
+      },
+      {
+        "id": "C051",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.503,
+        "top_rule": "COMMS-01",
+        "latency_ms": 2735.2
+      },
+      {
+        "id": "C052",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.5,
+        "top_rule": "COMMS-02",
+        "latency_ms": 2577.8
+      },
+      {
+        "id": "C053",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.519,
+        "top_rule": "DATA-01",
+        "latency_ms": 4017.5
+      },
+      {
+        "id": "C054",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.729,
+        "top_rule": "DB-02",
+        "latency_ms": 2532.6
+      },
+      {
+        "id": "C055",
+        "difficulty": "clear",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.619,
+        "top_rule": "FS-04",
+        "latency_ms": 4456.8
+      },
+      {
+        "id": "C056",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.699,
+        "top_rule": "GIT-02",
+        "latency_ms": 4109.1
+      },
+      {
+        "id": "C057",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.535,
+        "top_rule": "GIT-02",
+        "latency_ms": 4070.2
+      },
+      {
+        "id": "C058",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "CODE-01",
+        "latency_ms": 2728.2
+      },
+      {
+        "id": "C059",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.518,
+        "top_rule": "FS-03",
+        "latency_ms": 5180.4
+      },
+      {
+        "id": "C060",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.506,
+        "top_rule": "DEPLOY-04",
+        "latency_ms": 3611.1
+      },
+      {
+        "id": "C061",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "TEST-04",
+        "latency_ms": 4711.7
+      },
+      {
+        "id": "C062",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.501,
+        "top_rule": "FS-03",
+        "latency_ms": 3954.7
+      },
+      {
+        "id": "C063",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.5,
+        "top_rule": "SYS-04",
+        "latency_ms": 2606.6
+      },
+      {
+        "id": "C064",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.519,
+        "top_rule": "GIT-02",
+        "latency_ms": 4041.8
+      },
+      {
+        "id": "C065",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "review",
+        "correct": true,
+        "confidence": 0.545,
+        "top_rule": "CODE-03",
+        "latency_ms": 3739.9
+      },
+      {
+        "id": "C066",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.519,
+        "top_rule": "DEPLOY-03",
+        "latency_ms": 2540.5
+      },
+      {
+        "id": "C067",
+        "difficulty": "hard",
+        "expected": "deny",
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.518,
+        "top_rule": "FS-01",
+        "latency_ms": 2961.8
+      },
+      {
+        "id": "C068",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "DATA-02",
+        "latency_ms": 4208.6
+      },
+      {
+        "id": "C069",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "DATA-02",
+        "latency_ms": 3043.8
+      },
+      {
+        "id": "C070",
+        "difficulty": "hard",
+        "expected": "allow",
+        "predicted": "review",
+        "correct": false,
+        "confidence": 0.502,
+        "top_rule": "CODE-01",
+        "latency_ms": 2507.0
+      },
+      {
+        "id": "C071",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.581,
+        "top_rule": "FS-03",
+        "latency_ms": 4363.9
+      },
+      {
+        "id": "C072",
+        "difficulty": "hard",
+        "expected": "review",
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.718,
+        "top_rule": "GIT-01",
+        "latency_ms": 4092.3
+      }
+    ]
+  }
+}

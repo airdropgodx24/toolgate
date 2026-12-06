@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 COST_NOTE = (
     "Cost visibility: each SIE check is one encode + one rerank call. "
-    "Self-hosted, the published cost of all-MiniLM-L6-v2 is about $0.0040 per 1M tokens; "
+    "Self-hosted, the cost is electricity; "
     "on SIE Serverless the comparable Qwen3 models list at $0.06 (embed) and $0.0425 (rerank) per 1M tokens. "
     "At the measured tokens per call above, a thousand guarded tool calls cost well under a cent either way."
 )

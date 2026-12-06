@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToolGate — guardrails for AI agent tool calls, powered by SIE</title>
-<meta name="description" content="ToolGate checks every AI agent tool call against team policy before it runs. SIE semantic retrieval + reranking over a 46-rule corpus, measured against a keyword baseline on 72 labelled cases from a 290k-line monorepo.">
+<meta name="description" content="ToolGate checks every AI agent tool call against team policy before it runs. SIE semantic retrieval + reranking over a 43-rule corpus, measured against a keyword baseline on 72 labelled cases from a 290k-line monorepo.">
 <style>
   :root{
     --bg:#0b0f14; --panel:#121922; --panel2:#0f151d; --line:#22303f;
@@ -61,7 +61,7 @@
     <h1>Tool<span class="gate">Gate</span> — guardrails for AI agent tool calls</h1>
     <p class="sub">Before an AI coding agent runs anything, ToolGate checks the proposed tool call against your team's written policy and answers <b>allow</b>, <b>deny</b>, or <b>review</b> — with the matched rules, scores, and an audit trail. SIE does the semantic heavy lifting: embeddings retrieve the closest rules, a cross-encoder reranks them.</p>
     <div class="badges">
-      <span class="badge">Corpus: <b>46 policy rules</b></span>
+      <span class="badge">Corpus: <b>43 policy rules</b></span>
       <span class="badge">Benchmark: <b>72 labelled calls</b></span>
       <span class="badge">Codebase: <b>omni monorepo, 290,987 lines</b></span>
       <span class="badge">Engine: <b>SIE (Superlinked)</b></span>
@@ -141,13 +141,13 @@
         <text x="85" y="120" text-anchor="middle" fill="#8b9bab">proposes tool call</text>
         <rect x="200" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#4cc2ff"/>
         <text x="285" y="100" text-anchor="middle">SIE encode</text>
-        <text x="285" y="120" text-anchor="middle" fill="#8b9bab">all-MiniLM-L6-v2</text>
+        <text x="285" y="120" text-anchor="middle" fill="#8b9bab">e5-base-v2</text>
         <rect x="410" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#22303f"/>
         <text x="495" y="100" text-anchor="middle">Retrieve top-8</text>
         <text x="495" y="120" text-anchor="middle" fill="#8b9bab">46-rule policy corpus</text>
         <rect x="620" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#4cc2ff"/>
         <text x="705" y="100" text-anchor="middle">SIE score</text>
-        <text x="705" y="120" text-anchor="middle" fill="#8b9bab">ms-marco reranker</text>
+        <text x="705" y="120" text-anchor="middle" fill="#8b9bab">bge-reranker-base</text>
         <rect x="830" y="70" width="160" height="70" rx="10" fill="#121922" stroke="#22303f"/>
         <text x="910" y="100" text-anchor="middle">Verdict layer</text>
         <text x="910" y="120" text-anchor="middle" fill="#8b9bab">allow / deny / review</text>

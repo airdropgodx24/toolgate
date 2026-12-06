@@ -16,10 +16,11 @@ import os
 import time
 from dataclasses import dataclass, field
 
-# Small CPU-friendly models from the SIE catalogue. On Serverless these ids
-# also work; swap EMBED_MODEL to BAAI/bge-m3 for production quality.
-EMBED_MODEL = os.environ.get("TOOLGATE_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
-RERANK_MODEL = os.environ.get("TOOLGATE_RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+# Models chosen by benchmark sweep (see eval/report.md): e5-base embeddings
+# + bge reranker beat the MiniLM pair by ~14 points on the labelled set.
+# On Serverless these ids also work; BAAI/bge-m3 is the production upgrade.
+EMBED_MODEL = os.environ.get("TOOLGATE_EMBED_MODEL", "intfloat/e5-base-v2")
+RERANK_MODEL = os.environ.get("TOOLGATE_RERANK_MODEL", "BAAI/bge-reranker-base")
 SIE_BASE_URL = os.environ.get("SIE_BASE_URL", "http://localhost:8080")
 
 

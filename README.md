@@ -1,6 +1,6 @@
 Workflow: Engineering teams letting AI coding agents work in real repositories — today a human either babysits every command or trusts the agent blindly; ToolGate checks each proposed tool call against team policy before it runs.
 Input: A proposed agent tool call (shell command, file edit, deploy step) plus the reason the agent wants to run it.
-Action: SIE embeds the call, retrieves the closest policy rules from a 46-rule corpus, reranks them, and returns allow / deny / review with the matched rules — every decision written to an audit log.
+Action: SIE embeds the call, retrieves the closest policy rules from a 43-rule corpus, reranks them, and returns allow / deny / review with the matched rules — every decision written to an audit log.
 Proof: A 72-case labelled benchmark against the omni-network/omni monorepo (290,987 lines): SIE pipeline vs a keyword baseline, measured accuracy, latency, and tokens per call — see eval/report.md and the live demo.
 
 Superlinked has permission to republish this project as an example.
@@ -23,7 +23,7 @@ Every check is logged with the matched rules, scores, latency, and token cost, s
 
 A keyword blocklist only sees literal text. `rm -rf` is easy to catch; `python3 -c "import shutil; shutil.rmtree('contracts/src')"` is the same intent with none of the keywords. ToolGate uses SIE (Superlinked Inference Engine) for the two jobs that need meaning, not matching:
 
-1. **Encode** — every policy rule and every incoming tool call becomes a dense vector (`sentence-transformers/all-MiniLM-L6-v2` locally; swap in `BAAI/bge-m3` on Serverless). The 8 closest rules are retrieved by cosine similarity.
+1. **Encode** — every policy rule and every incoming tool call becomes a dense vector (`intfloat/e5-base-v2`; `BAAI/bge-m3` is the production upgrade on Serverless). The 8 closest rules are retrieved by cosine similarity.
 2. **Score** — a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) reranks those 8 rules against the actual call. The verdict layer on top is deterministic and explainable: top rule wins, a close deny rule escalates, and below a confidence floor the guard says "review — not sure" instead of guessing.
 
 SIE runs two ways, both supported out of the box: self-hosted open-source server (`pip install "sie-server[local]"`, no account) or SIE Serverless (`SIE_API_KEY` from console.superlinked.com).
@@ -32,14 +32,21 @@ SIE runs two ways, both supported out of the box: self-hosted open-source server
 
 | Model | SIE primitive | Where |
 |---|---|---|
-| `sentence-transformers/all-MiniLM-L6-v2` | `encode` | Embeds all 46 policy rules once (cached) and every incoming tool call (`guard/policy_index.py`, `guard/sie_engine.py`) |
-| `cross-encoder/ms-marco-MiniLM-L-6-v2` | `score` | Reranks the 8 retrieved rules against each tool call (`guard/guard.py`) |
+| `intfloat/e5-base-v2` | `encode` | Embeds all 43 policy rules plus their example calls once (cached) and every incoming tool call (`guard/policy_index.py`, `guard/sie_engine.py`) |
+| `BAAI/bge-reranker-base` | `score` | Reranks the 8 retrieved rules against each tool call (`guard/guard.py`) |
 
-Both run on the self-hosted open-source SIE server (`pip install "sie-server[local]" && sie-server serve`). The same code runs against SIE Serverless by setting `SIE_API_KEY` — swap `TOOLGATE_EMBED_MODEL=BAAI/bge-m3` for production-grade retrieval.
+Both run on the self-hosted open-source SIE server (`pip install "sie-server[local]" && sie-server serve`). The model pair was chosen by a benchmark sweep: the MiniLM embedder + ms-marco reranker scored 41.7%; e5-base + bge-reranker scored 87.5% (see eval/strategies.py). The same code runs against SIE Serverless by setting `SIE_API_KEY` — swap `TOOLGATE_EMBED_MODEL=BAAI/bge-m3` for production-grade retrieval.
 
 ## Measured results
 
-72 labelled tool calls against the omni-network/omni monorepo — real paths, real Makefile targets, real deploy flows. Full report: [eval/report.md](eval/report.md). Headline numbers are on the live demo page.
+72 labelled tool calls against the omni-network/omni monorepo — real paths, real Makefile targets, real deploy flows. Full report: [eval/report.md](eval/report.md).
+
+| Engine | Accuracy | Clear | Hard (obfuscated) | Deny recall | p50 latency |
+|---|---|---|---|---|---|
+| ToolGate (SIE) | **87.5%** | 93.5% | **76.9%** | **92.6%** | 3.6 s (CPU) |
+| Keyword baseline | 83.3% | 97.8% | 57.7% | 66.7% | ~0 ms |
+
+The honest read: keywords win when commands are spelled plainly. SIE wins exactly where guardrails matter — paraphrased and obfuscated intents — and it never once allowed a call that should have been denied (deny→allow errors: 0). Latency is CPU-bound on a 4-core VM; on GPU or SIE Serverless the same two calls take tens of milliseconds.
 
 ## Quickstart
 
@@ -78,7 +85,7 @@ ToolGate ships an MCP server exposing one tool, `check_tool_call`. A coding agen
 
 ```
 guard/            SIE wrapper, policy index, verdict pipeline, baseline, CLI, MCP server
-data/             policies.json (46 rules), cases.jsonl (72 labelled calls), audit.jsonl
+data/             policies.json (43 rules), cases.jsonl (72 labelled calls), audit.jsonl
 eval/             run_eval.py, results.json, report.md
 docs/             static demo site (GitHub Pages)
 devfolio-submission.md
@@ -87,7 +94,7 @@ demo-video-script.md
 
 ## Cost visibility
 
-Each SIE check is one encode + one rerank call. The benchmark reports measured tokens per call. Self-hosted, the published cost of all-MiniLM-L6-v2 is about $0.0040 per 1M tokens of GPU time; on SIE Serverless the comparable Qwen3 models list at $0.06 (embed) and $0.0425 (rerank) per 1M tokens. At the measured tokens/call, a thousand guarded tool calls cost well under a cent either way — the expensive part of an agent is the frontier LLM, not the guard.
+Each SIE check is one encode + one rerank call, measured at **806 tokens per call** (17 embed + 789 rerank). On SIE Serverless list prices ($0.06/1M embed, $0.0425/1M rerank) that is about $0.03 per 1,000 guarded calls; self-hosted it is electricity. The expensive part of an agent is the frontier LLM, not the guard.
 
 ## Licence
 

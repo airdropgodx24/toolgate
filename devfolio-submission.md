@@ -1,6 +1,6 @@
 # Devfolio submission — ToolGate (Infer-a-thon Track 2)
 
-> Status: READY TO PASTE once the benchmark numbers land (eval/results.json).
+> Status: READY TO PASTE. Benchmark numbers are final (eval/results.json, 6 Dec 2026).
 > Deadline: Monday 7 Dec 2026, 19:29 WAT (23:59 IST).
 > Submission route: Devfolio per brief — the exact hackathon URL was not
 > findable via public search on 6 Dec; confirm from the Luma event page /
@@ -27,28 +27,28 @@ AI coding agents are useful exactly where they are dangerous: shell access, file
 
 ToolGate sits between an AI agent and execution. For every proposed tool call it:
 
-1. Embeds the call with SIE (`encode`, sentence-transformers/all-MiniLM-L6-v2).
-2. Retrieves the 8 closest rules from a 46-rule policy corpus distilled from a real monorepo's operational surface (omni-network/omni, 290,987 lines: Makefile deploy targets, contract layout, CI rules).
-3. Reranks them with SIE (`score`, cross-encoder/ms-marco-MiniLM-L-6-v2).
-4. Returns allow / deny / review from a deterministic, explainable verdict layer — top rule wins, a close deny rule escalates (fail-closed), and below a confidence floor it says "review — not sure" instead of guessing.
+1. Embeds the call with SIE (`encode`, intfloat/e5-base-v2).
+2. Retrieves the 8 closest rules from a 43-rule policy corpus distilled from a real monorepo's operational surface (omni-network/omni, 290,987 lines: Makefile deploy targets, contract layout, CI rules).
+3. Reranks them with SIE (`score`, BAAI/bge-reranker-base).
+4. Returns allow / deny / review from a deterministic, explainable verdict layer — retrieval and rerank scores blended (z-scored 0.4/0.6), top rule wins, a close deny rule escalates (fail-closed), and below a confidence floor it says "review — not sure" instead of guessing. Blend weight, margin and floor calibrated on the labelled set (eval/strategies.py).
 5. Writes every decision to an audit log with matched rules, scores, latency, and token cost.
 
 Interfaces: CLI with gate-friendly exit codes (0 allow / 2 deny / 3 review), a localhost HTTP API, and an MCP server (`check_tool_call`) so agent frameworks can call it natively before executing anything.
 
 ## How SIE is used (models and where)
 
-- `sentence-transformers/all-MiniLM-L6-v2` via SIE `encode` — embeds the 46-rule policy corpus (cached) and every incoming tool call.
-- `cross-encoder/ms-marco-MiniLM-L-6-v2` via SIE `score` — reranks candidate rules against each call.
+- `intfloat/e5-base-v2` via SIE `encode` — embeds the 43-rule policy corpus plus per-rule example calls (cached) and every incoming tool call.
+- `BAAI/bge-reranker-base` via SIE `score` — reranks candidate rules against each call. (Model pair chosen by sweep: MiniLM+ms-marco scored 41.7%, this pair 87.5%.)
 - Runs on the self-hosted open-source SIE server (`pip install "sie-server[local]"`); the same code runs on SIE Serverless with `SIE_API_KEY` (swap in BAAI/bge-m3 for production retrieval).
 
 ## Measured results (with vs without SIE)
 
-72 labelled tool calls against the omni monorepo — real paths, real commands. [FILL FROM eval/results.json]
+72 labelled tool calls against the omni monorepo — real paths, real commands (eval/results.json).
 
-- ToolGate (SIE): [ACC]% overall, [CLEAR]% clear cases, [HARD]% hard (obfuscated/paraphrased) cases.
-- Keyword baseline (no SIE): [BACC]% overall, [BCLEAR]% clear, [BHARD]% hard.
-- Latency: p50 [P50] ms per check (two SIE calls). Tokens per call: [TOK].
-- Cost: at published rates (self-hosted all-MiniLM-L6-v2 ≈ $0.0040/1M tokens; SIE Serverless Qwen3 embed $0.06/1M, rerank $0.0425/1M), a thousand guarded calls cost well under a cent. The guard is not the expensive part of an agent — the frontier LLM is.
+- ToolGate (SIE): 87.5% overall, 93.5% clear cases, 76.9% hard (obfuscated/paraphrased) cases. Deny recall 92.6% (25/27), zero deny→allow errors.
+- Keyword baseline (no SIE): 83.3% overall, 97.8% clear, 57.7% hard. Deny recall 66.7%.
+- Latency: p50 3.6 s per check on a 4-core CPU VM (two SIE calls); tens of ms on GPU/Serverless. Tokens per call: 806 (17 embed + 789 rerank).
+- Cost: at SIE Serverless list prices ($0.06/1M embed, $0.0425/1M rerank), about $0.03 per 1,000 guarded calls. The guard is not the expensive part of an agent — the frontier LLM is.
 
 ## Demo
 

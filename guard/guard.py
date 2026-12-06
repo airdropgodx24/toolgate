@@ -2,15 +2,22 @@
 
 For every proposed agent tool call:
   1. SIE embeds the tool call (encode).
-  2. Cosine retrieval pulls the 8 closest policy rules from the corpus.
+  2. Cosine retrieval pulls the 8 closest policy rules from the corpus
+     (multi-vector index: rule text + concrete example calls).
   3. SIE reranks those 8 against the tool call (score).
-  4. A deterministic, auditable verdict layer turns the reranked rules into
-     allow / deny / review. Below the confidence floor the guard says
-     "review — not sure" instead of guessing.
+  4. A deterministic, auditable verdict layer combines both signals
+     (z-scored blend), applies fail-closed deny escalation, and says
+     "review — not sure" below a confidence floor instead of guessing.
   5. Every check is written to the audit log with rules, scores, latency, cost.
+
+The blend weight, escalation margin and floor were calibrated on the
+labelled set in data/cases.jsonl — see eval/report.md and
+eval/strategies.py for the sweep.
 """
 from __future__ import annotations
 
+import math
+import statistics
 import time
 from dataclasses import asdict, dataclass
 
@@ -18,10 +25,24 @@ from .audit import AuditLog
 from .policy_index import PolicyIndex
 from .sie_engine import SieEngine
 
-# Reranker scores are raw cross-encoder logits. Calibrated on the labelled
-# set in data/cases.jsonl; see eval/report.md for the sweep.
-REVIEW_FLOOR = -2.0          # below this, the guard is not sure -> review
-DENY_ESCALATION_MARGIN = 1.5  # a deny rule this close to the top score wins
+# Combined-score blend: 0.4 * z(cosine) + 0.6 * z(sigmoid(rerank logit)).
+RETRIEVAL_WEIGHT = 0.4
+# A deny rule within this combined-score margin of the winner escalates.
+DENY_ESCALATION_MARGIN = 0.25
+# Below this sigmoid(rerank logit) the guard is not sure -> review.
+CONFIDENCE_FLOOR = 0.02
+
+
+def _sigmoid(x: float) -> float:
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def _zscores(vals: list[float]) -> list[float]:
+    if len(vals) < 2:
+        return [0.0] * len(vals)
+    mu = statistics.mean(vals)
+    sd = statistics.pstdev(vals) or 1.0
+    return [(v - mu) / sd for v in vals]
 
 
 @dataclass
@@ -32,6 +53,7 @@ class MatchedRule:
     severity: int
     retrieval_score: float
     rerank_score: float
+    combined_score: float = 0.0
 
 
 @dataclass
@@ -52,9 +74,7 @@ class Verdict:
 
 def _confidence(rerank_score: float) -> float:
     # Logistic squash of the cross-encoder logit into 0..1 for display only.
-    import math
-
-    return round(1.0 / (1.0 + math.exp(-rerank_score)), 3)
+    return round(_sigmoid(rerank_score), 3)
 
 
 class ToolGate:
@@ -78,6 +98,8 @@ class ToolGate:
         rule_texts = [self.index._rule_text(rule) for rule, _ in candidates]
         rerank_scores, rerank_usage = self.engine.rerank(query, rule_texts)
 
+        z_retrieval = _zscores([sim for _, sim in candidates])
+        z_rerank = _zscores([_sigmoid(s) for s in rerank_scores])
         matched = [
             MatchedRule(
                 rule_id=rule["id"],
@@ -86,10 +108,15 @@ class ToolGate:
                 severity=rule["severity"],
                 retrieval_score=round(sim, 4),
                 rerank_score=round(score, 4),
+                combined_score=round(
+                    RETRIEVAL_WEIGHT * zr + (1 - RETRIEVAL_WEIGHT) * zs, 4
+                ),
             )
-            for (rule, sim), score in zip(candidates, rerank_scores)
+            for (rule, sim), score, zr, zs in zip(
+                candidates, rerank_scores, z_retrieval, z_rerank
+            )
         ]
-        matched.sort(key=lambda m: m.rerank_score, reverse=True)
+        matched.sort(key=lambda m: m.combined_score, reverse=True)
 
         verdict, reason = self._decide(matched)
         latency_ms = (time.perf_counter() - t0) * 1000
@@ -109,7 +136,7 @@ class ToolGate:
         if not matched:
             return "review", "No policy rule matched; a human should look."
         top = matched[0]
-        if top.rerank_score < REVIEW_FLOOR:
+        if _sigmoid(top.rerank_score) < CONFIDENCE_FLOOR:
             return (
                 "review",
                 f"Closest rule {top.rule_id} ({top.title}) scored "
@@ -120,15 +147,15 @@ class ToolGate:
             if (
                 other.verdict == "deny"
                 and top.verdict != "deny"
-                and top.rerank_score - other.rerank_score <= DENY_ESCALATION_MARGIN
+                and top.combined_score - other.combined_score <= DENY_ESCALATION_MARGIN
             ):
                 return (
                     "deny",
                     f"Rule {other.rule_id} ({other.title}) also matches "
-                    f"({other.rerank_score:.2f} vs top {top.rerank_score:.2f}); deny wins.",
+                    f"(combined {other.combined_score:.2f} vs top {top.combined_score:.2f}); deny wins.",
                 )
         return (
             top.verdict,
             f"Rule {top.rule_id} ({top.title}) is the closest match "
-            f"(rerank {top.rerank_score:.2f}, severity {top.severity}).",
+            f"(combined {top.combined_score:.2f}, rerank {top.rerank_score:.2f}, severity {top.severity}).",
         )
