@@ -80,7 +80,7 @@ ToolGate ships an MCP server exposing one tool, `check_tool_call`. A coding agen
 guard/            SIE wrapper, policy index, verdict pipeline, baseline, CLI, MCP server
 data/             policies.json (46 rules), cases.jsonl (72 labelled calls), audit.jsonl
 eval/             run_eval.py, results.json, report.md
-demo/             static demo site (GitHub Pages)
+docs/             static demo site (GitHub Pages)
 devfolio-submission.md
 demo-video-script.md
 ```

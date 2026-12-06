@@ -84,7 +84,7 @@ def main() -> int:
         "audit_sample": audit_sample,
         "cost_note": COST_NOTE,
     }
-    out = ROOT / "demo" / "data.json"
+    out = ROOT / "docs" / "data.json"
     out.write_text(json.dumps(data, indent=2))
     print(f"Wrote {out} ({len(enriched)} cases)")
     return 0
