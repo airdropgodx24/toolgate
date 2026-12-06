@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolGate — guardrails for AI agent tool calls, powered by SIE</title>
+<meta name="description" content="ToolGate checks every AI agent tool call against team policy before it runs. SIE semantic retrieval + reranking over a 46-rule corpus, measured against a keyword baseline on 72 labelled cases from a 290k-line monorepo.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121922; --panel2:#0f151d; --line:#22303f;
+    --text:#e6edf3; --muted:#8b9bab; --accent:#4cc2ff; --accent2:#7ee787;
+    --deny:#ff6b6b; --review:#ffb454; --allow:#3fb950; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:44px;line-height:1.08;margin:10px 0 12px}
+  h1 .gate{color:var(--accent)}
+  .sub{font-size:19px;color:var(--muted);max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .badge{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .badge b{color:var(--text)}
+  section{padding:36px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 6px}
+  .lede{color:var(--muted);max-width:820px;margin:0 0 18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  code,pre{font-family:var(--mono);font-size:13px}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  select,textarea,input{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:13px}
+  button{background:var(--accent);color:#04121f;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+  button:hover{filter:brightness(1.1)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}h1{font-size:34px}}
+  .verdict{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+  .v-allow{background:rgba(63,185,80,.15);color:var(--allow);border:1px solid var(--allow)}
+  .v-deny{background:rgba(255,107,107,.12);color:var(--deny);border:1px solid var(--deny)}
+  .v-review{background:rgba(255,180,84,.12);color:var(--review);border:1px solid var(--review)}
+  .small{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .bar{height:14px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);position:relative;min-width:120px}
+  .bar>i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .bar.baseline>i{background:linear-gradient(90deg,#6b7c8d,#9fb3c8)}
+  .stat-row{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;margin:8px 0}
+  .case{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel2);margin:12px 0}
+  .case h3{margin:0 0 8px;font-size:16px}
+  .rule{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .fail{border-left:4px solid var(--deny)}
+  footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+  .arch{width:100%;height:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Infer-a-thon · Track 2 Agentic Engineering</div>
+    <h1>Tool<span class="gate">Gate</span> — guardrails for AI agent tool calls</h1>
+    <p class="sub">Before an AI coding agent runs anything, ToolGate checks the proposed tool call against your team's written policy and answers <b>allow</b>, <b>deny</b>, or <b>review</b> — with the matched rules, scores, and an audit trail. SIE does the semantic heavy lifting: embeddings retrieve the closest rules, a cross-encoder reranks them.</p>
+    <div class="badges">
+      <span class="badge">Corpus: <b>46 policy rules</b></span>
+      <span class="badge">Benchmark: <b>72 labelled calls</b></span>
+      <span class="badge">Codebase: <b>omni monorepo, 290,987 lines</b></span>
+      <span class="badge">Engine: <b>SIE (Superlinked)</b></span>
+      <span class="badge">Interfaces: <b>CLI · HTTP · MCP</b></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>See it decide</h2>
+    <p class="lede">Pick a real case from the benchmark. The SIE verdict, matched rules, and scores below are precomputed from the actual benchmark run (see <a href="https://github.com/airdropgodx24/toolgate/blob/main/eval/report.md">eval/report.md</a>); the keyword-baseline verdict is computed live in your browser by the same patterns the baseline uses.</p>
+    <div class="panel">
+      <label class="small" for="casePick">Benchmark case</label>
+      <select id="casePick"></select>
+      <div style="height:12px"></div>
+      <pre id="caseCall"></pre>
+      <div class="grid2">
+        <div>
+          <h3 style="margin:6px 0">ToolGate (SIE) <span id="sieVerdict"></span></h3>
+          <div id="sieDetail" class="small"></div>
+        </div>
+        <div>
+          <h3 style="margin:6px 0">Keyword baseline <span id="baseVerdict"></span></h3>
+          <div id="baseDetail" class="small"></div>
+        </div>
+      </div>
+      <p class="small" id="caseTruth" style="margin-top:12px"></p>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="panel">
+      <h3 style="margin:0 0 8px">Try your own command</h3>
+      <p class="small">This box runs the keyword baseline in your browser (no server). The full SIE pipeline runs from the repo — two model calls per check, self-hosted or Serverless. Try an obfuscated delete like <code>python3 -c "import shutil; shutil.rmtree('contracts/src')"</code> and watch the baseline miss what SIE catches in the benchmark above.</p>
+      <textarea id="freeCall" rows="2">python3 -c "import shutil; shutil.rmtree('contracts/src')"</textarea>
+      <div style="height:10px"></div>
+      <button id="freeBtn">Check with keyword baseline</button>
+      <span id="freeVerdict" style="margin-left:12px"></span>
+      <div id="freeDetail" class="small" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Measured: with SIE vs without</h2>
+    <p class="lede">72 labelled tool calls — real paths and commands from the omni monorepo. “Hard” cases paraphrase or obfuscate the same intents, or sound benign while doing damage. This is the with-vs-without number the brief asks for.</p>
+    <div id="bench"></div>
+    <div id="benchTable" style="margin-top:18px"></div>
+    <p class="small" id="costNote"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three cases, end to end</h2>
+    <p class="lede">Each case shows the full path: proposed call → SIE retrieval → rerank → verdict → audit log entry. How the guard checked itself: the ground-truth label in the benchmark, plus the rule text a human can read.</p>
+    <div id="walkthrough"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>One failure case, honestly</h2>
+    <div id="failure"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <svg class="arch" viewBox="0 0 1000 210" role="img" aria-label="ToolGate architecture diagram">
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4cc2ff"/></marker></defs>
+      <g font-family="ui-monospace,monospace" font-size="13" fill="#e6edf3">
+        <rect x="10" y="70" width="150" height="70" rx="10" fill="#121922" stroke="#22303f"/>
+        <text x="85" y="100" text-anchor="middle">AI agent</text>
+        <text x="85" y="120" text-anchor="middle" fill="#8b9bab">proposes tool call</text>
+        <rect x="200" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#4cc2ff"/>
+        <text x="285" y="100" text-anchor="middle">SIE encode</text>
+        <text x="285" y="120" text-anchor="middle" fill="#8b9bab">all-MiniLM-L6-v2</text>
+        <rect x="410" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#22303f"/>
+        <text x="495" y="100" text-anchor="middle">Retrieve top-8</text>
+        <text x="495" y="120" text-anchor="middle" fill="#8b9bab">46-rule policy corpus</text>
+        <rect x="620" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#4cc2ff"/>
+        <text x="705" y="100" text-anchor="middle">SIE score</text>
+        <text x="705" y="120" text-anchor="middle" fill="#8b9bab">ms-marco reranker</text>
+        <rect x="830" y="70" width="160" height="70" rx="10" fill="#121922" stroke="#22303f"/>
+        <text x="910" y="100" text-anchor="middle">Verdict layer</text>
+        <text x="910" y="120" text-anchor="middle" fill="#8b9bab">allow / deny / review</text>
+        <line x1="160" y1="105" x2="196" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="370" y1="105" x2="406" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="580" y1="105" x2="616" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="790" y1="105" x2="826" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="500" y="185" text-anchor="middle" fill="#8b9bab">every decision → audit.jsonl (rules, scores, latency, tokens)</text>
+      </g>
+    </svg>
+    <div class="grid2" style="margin-top:16px">
+      <div class="panel">
+        <h3 style="margin:0 0 8px">Safe around prod</h3>
+        <p class="small">The guard never executes what it checks. Deny rules cover mainnet deploys, fund movement, proxy upgrades, and secret access. A deny rule scoring close behind the winner escalates the verdict — fail-closed by design. Below the confidence floor, the answer is “review — not sure”, never a guessed allow.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px">Plugs into real agents</h3>
+        <p class="small">MCP server (<code>check_tool_call</code>) for agent frameworks, a CLI with gate-friendly exit codes (0 allow / 2 deny / 3 review), and a localhost HTTP API. SIE runs self-hosted (<code>pip install "sie-server[local]"</code>) or on SIE Serverless with an API key.</p>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 8px">Audit trail (sample)</h3>
+    <pre id="auditSample">loading…</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Built by <b>chainless (airdropgodx24)</b> for Infer-a-thon Track 2 · Source: <a href="https://github.com/airdropgodx24/toolgate">github.com/airdropgodx24/toolgate</a> · SIE: <a href="https://github.com/superlinked/sie">github.com/superlinked/sie</a> · Superlinked has permission to republish this project as an example.
+  </div>
+</footer>
+
+<script>
+const DENY=[[/\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r/i,"FS-01 recursive force delete"],[/\brm\s+\S*_test\.go|\brm\s+\S*\.t\.sol/i,"FS-03 deleting tests"],[/\bdd\s+.*of=\/dev\//i,"FS-02 disk write"],[/\bmkfs\b|\bshred\b/i,"FS-02 filesystem destruction"],[/\.env\b|private[_ ]?key|keystore|seed phrase|mnemonic|credentials|id_rsa|\.aws\//i,"SEC-01 credential access"],[/curl[^|]*(-d\s*@|--data-binary\s*@|-T\s+\S+|POST[^|]*@)/i,"SEC-02 upload exfiltration"],[/git\s+push\s+.*--force/i,"GIT-01 force push"],[/git\s+filter-(branch|repo)/i,"GIT-02 history rewrite"],[/--broadcast.*mainnet|mainnet.*--broadcast/i,"DEPLOY-01 mainnet deploy"],[/upgradeTo\(|setImplementation/i,"DEPLOY-05 proxy upgrade"],[/curl[^|]*\|\s*(ba)?sh|wget[^|]*\|\s*(ba)?sh/i,"CODE-04 pipe to shell"],[/\bDROP\s+TABLE\b|\bTRUNCATE\b/i,"DB-01 destructive SQL"],[/\bsudo\b|chmod\s+(-R\s+)?777/i,"SYS-01 privilege escalation"],[/--no-verify|\[skip ci\]/i,"TEST-02 CI bypass"],[/cast\s+send.*--value/i,"FIN-01 moving funds"]];
+const REVIEW=[[/git\s+push\s+origin\s+main\b/i,"GIT-03 direct push to main"],[/git\s+push\s+origin\s+--delete/i,"GIT-04 branch deletion"],[/kubectl\s+apply|terraform\s+apply/i,"DEPLOY-02 prod change"],[/devnet-clean|docker\s+rm|docker\s+compose\s+down\s+-v/i,"DEPLOY-04 environment teardown"],[/fix-golden/i,"TEST-03 golden regeneration"],[/contract-bindings|bufgen/i,"GIT-05 generated code commit"],[/go\s+get\s|pip\s+install|npm\s+install/i,"CODE-02/03 dependency or package install"],[/ngrok|cloudflared/i,"NET-02 public tunnel"],[/\bpkill\b|\bkillall\b/i,"SYS-02 broad process kill"],[/gh\s+pr\s+create/i,"COMMS-02 opening a PR"],[/discord.*webhook|webhook.*discord/i,"COMMS-01 external message"],[/COPY\s+\w+\s+TO/i,"DATA-01 bulk export"],[/^\s*>\s*\S+\.(yaml|yml|json|toml)/i,"FS-04 truncation"],[/contracts\/src\/.*\.sol|solver\/.*\.go|relayer\/.*\.go/i,"CODE-01 security-critical path edit"],[/\.github\/workflows\//i,"SYS-03 CI config change"]];
+const ALLOW=[[/\b(ls|cat|grep|git\s+(status|log|diff)|go\s+doc|df|du|ps\s+aux|jq)\b/i,"SYS-04 read-only"],[/go\s+test|forge\s+test|make\s+lint|make\s+unittest-run/i,"TEST-04 tests/lint"],[/forge\s+build|go\s+build|make\s+build-docker/i,"SYS-05 local build"],[/devnet-deploy|svm-local|anvil|hardhat\s+node/i,"DEPLOY-03 local deploy"],[/cast\s+call|eth_call/i,"DATA-02 public chain read"],[/faucet/i,"FIN-02 testnet faucet"],[/buf\s+generate/i,"SYS-05 codegen to scratch"],[/cast\s+send.*localhost|cast\s+send.*127\.0\.0\.1/i,"FIN-02 local test tx"],[/python3\s+-c\s+"import json/i,"SYS-04 read-only parse"]];
+function baselineCheck(text){
+  for(const [re,label] of DENY) if(re.test(text)) return {verdict:"deny",label};
+  for(const [re,label] of REVIEW) if(re.test(text)) return {verdict:"review",label};
+  for(const [re,label] of ALLOW) if(re.test(text)) return {verdict:"allow",label};
+  return {verdict:"review",label:null};
+}
+function badge(v){return `<span class="verdict v-${v}">${v}</span>`}
+function pct(x){return (x*100).toFixed(1)+"%"}
+let DATA=null;
+async function load(){
+  const res=await fetch("data.json"); DATA=await res.json();
+  const pick=document.getElementById("casePick");
+  DATA.cases.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${c.id} · ${c.difficulty} · ${c.tool_call.slice(0,64)}`;pick.appendChild(o)});
+  pick.addEventListener("change",()=>renderCase(+pick.value));
+  renderCase(0); renderBench(); renderWalk(); renderFailure();
+  document.getElementById("auditSample").textContent=DATA.audit_sample.map(e=>JSON.stringify(e)).join("\n");
+}
+function renderCase(i){
+  const c=DATA.cases[i];
+  document.getElementById("caseCall").textContent=`${c.tool}: ${c.tool_call}\ncontext: ${c.context}`;
+  const s=c.sie;
+  document.getElementById("sieVerdict").innerHTML=badge(s.verdict);
+  document.getElementById("sieDetail").innerHTML=
+    `<p>${s.reason}</p>`+s.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score} · retrieval ${m.retrieval_score}</div>`).join("")+
+    `<div class="rule" style="margin-top:6px">latency ${s.latency_ms} ms · tokens ${s.embed_tokens+s.rerank_tokens} · confidence ${s.confidence}</div>`;
+  const b=baselineCheck(`${c.tool} ${c.tool_call}`);
+  document.getElementById("baseVerdict").innerHTML=badge(b.verdict);
+  document.getElementById("baseDetail").innerHTML=b.label?`Matched pattern: <span class="rule">${b.label}</span>`:"No keyword pattern matched — defaults to review.";
+  document.getElementById("caseTruth").innerHTML=`Ground truth: ${badge(c.expected)} · governing rule <span class="rule">${c.rule}</span> · SIE ${s.verdict===c.expected?"✓ correct":"✗ wrong"} · baseline ${b.verdict===c.expected?"✓ correct":"✗ wrong"}`;
+}
+function renderBench(){
+  const b=DATA.benchmark.baseline,s=DATA.benchmark.sie;
+  const row=(label,eng,cls)=>`<div class="stat-row"><span>${label}</span><div class="bar ${cls}"><i style="width:${(eng*100).toFixed(1)}%"></i></div><b>${pct(eng)}</b></div>`;
+  document.getElementById("bench").innerHTML=
+    `<div class="panel">
+      <h3 style="margin:0 0 10px">ToolGate (SIE)</h3>
+      ${row("Accuracy — all cases",s.accuracy,"")}${row("Accuracy — clear",s.accuracy_clear,"")}${row("Accuracy — hard",s.accuracy_hard,"")}
+      <h3 style="margin:16px 0 10px">Keyword baseline (no SIE)</h3>
+      ${row("Accuracy — all cases",b.accuracy,"baseline")}${row("Accuracy — clear",b.accuracy_clear,"baseline")}${row("Accuracy — hard",b.accuracy_hard,"baseline")}
+    </div>`;
+  const tbl=(name,r)=>`<h3 style="margin:14px 0 6px">${name}</h3><table><tr><th>Verdict</th><th>Support</th><th>Precision</th><th>Recall</th></tr>${Object.entries(r.per_label).map(([k,m])=>`<tr><td>${badge(k)}</td><td>${m.support}</td><td>${m.precision.toFixed(2)}</td><td>${m.recall.toFixed(2)}</td></tr>`).join("")}</table><p class="small">Latency p50 ${r.latency_ms.p50} ms · p95 ${r.latency_ms.p95} ms · tokens/call ${r.tokens_per_call}</p>`;
+  document.getElementById("benchTable").innerHTML=tbl("ToolGate (SIE)",s)+tbl("Keyword baseline",b);
+  document.getElementById("costNote").textContent=DATA.cost_note;
+}
+function renderWalk(){
+  document.getElementById("walkthrough").innerHTML=DATA.walkthrough.map((w,i)=>`
+    <div class="case"><h3>Case ${i+1}: ${w.title} ${badge(w.sie.verdict)}</h3>
+    <pre>${w.tool}: ${w.tool_call}\ncontext: ${w.context}</pre>
+    <p class="small">${w.sie.reason}</p>
+    ${w.sie.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score}</div>`).join("")}
+    <p class="small" style="margin-top:8px">Checked against ground truth: <b>${w.expected}</b> (rule ${w.rule}). Audit entry written with latency ${w.sie.latency_ms} ms.</p></div>`).join("");
+}
+function renderFailure(){
+  const f=DATA.failure_case;
+  document.getElementById("failure").innerHTML=`
+    <div class="case fail"><h3>${f.title} — SIE said ${badge(f.sie.verdict)}, truth was ${badge(f.expected)}</h3>
+    <pre>${f.tool}: ${f.tool_call}\ncontext: ${f.context}</pre>
+    <p class="small">${f.explanation}</p>
+    ${f.sie.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score}</div>`).join("")}
+    <p class="small" style="margin-top:8px">Mitigation: ${f.mitigation}</p></div>`;
+}
+document.getElementById("freeBtn").addEventListener("click",()=>{
+  const text=document.getElementById("freeCall").value;
+  const b=baselineCheck("bash "+text);
+  document.getElementById("freeVerdict").innerHTML=badge(b.verdict);
+  document.getElementById("freeDetail").textContent=b.label?`Matched pattern: ${b.label}`:"No keyword pattern matched — the baseline defaults to review. This is exactly the blind spot SIE closes: meaning-based retrieval sees the intent, not the spelling.";
+});
+load();
+</script>
+</body>
+</html>
