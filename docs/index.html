@@ -5,74 +5,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToolGate — guardrails for AI agent tool calls, powered by SIE</title>
 <meta name="description" content="ToolGate checks every AI agent tool call against team policy before it runs. SIE semantic retrieval + reranking over a 43-rule corpus, measured against a keyword baseline on 72 labelled cases from a 290k-line monorepo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0f14; --panel:#121922; --panel2:#0f151d; --line:#22303f;
-    --text:#e6edf3; --muted:#8b9bab; --accent:#4cc2ff; --accent2:#7ee787;
-    --deny:#ff6b6b; --review:#ffb454; --allow:#3fb950; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --paper:#faf7f0; --paper2:#f3eee2; --card:#fffdf8; --ink:#1c1810; --ink2:#4a4232;
+    --muted:#7a6f5a; --line:#e3dac8; --line2:#d4c9ae; --accent:#e4572e; --accent-dk:#c2431f;
+    --teal:#0f766e; --deny:#b91c1c; --deny-bg:#fdf0ec; --review:#b45309; --review-bg:#fdf6e3;
+    --allow:#15803d; --allow-bg:#edf7ee; --code-bg:#211d14; --code-ink:#f2ead8;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgba(60,45,15,.06),0 8px 28px rgba(60,45,15,.07);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
-  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-  h1{font-size:44px;line-height:1.08;margin:10px 0 12px}
-  h1 .gate{color:var(--accent)}
-  .sub{font-size:19px;color:var(--muted);max-width:760px}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .badge{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
-  .badge b{color:var(--text)}
-  section{padding:36px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:26px;margin:0 0 6px}
-  .lede{color:var(--muted);max-width:820px;margin:0 0 18px}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-dk);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  /* sticky nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:54px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  nav a.nl{font-size:13.5px;font-weight:600;color:var(--ink2);letter-spacing:.02em}
+  nav a.nl:hover{color:var(--accent-dk);text-decoration:none}
+  nav .sp{flex:1}
+  .nav-cta{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--ink);color:var(--paper)!important;padding:7px 13px;border-radius:999px}
+  .nav-cta:hover{background:var(--accent-dk);text-decoration:none}
+  @media(max-width:720px){nav a.nl{display:none}}
+  /* hero */
+  header{padding:64px 0 40px;border-bottom:2px solid var(--ink);background:linear-gradient(180deg,#fdfbf6,var(--paper))}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dk);font-weight:700}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.015em;margin:14px 0 16px;max-width:820px}
+  h1 .gate{color:var(--accent);font-style:italic}
+  .sub{font-size:18.5px;line-height:1.6;color:var(--ink2);max-width:760px;margin:0}
+  .sub b{color:var(--ink)}
+  .trio{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 4px}
+  .trio .t{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:8px 16px;border:1.5px solid}
+  .trio .t-allow{background:var(--allow-bg);color:var(--allow);border-color:var(--allow)}
+  .trio .t-deny{background:var(--deny-bg);color:var(--deny);border-color:var(--deny)}
+  .trio .t-review{background:var(--review-bg);color:var(--review);border-color:var(--review)}
+  .trio .t-note{align-self:center;font-size:13px;color:var(--muted);font-family:var(--mono)}
+  .statstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;border:1px solid var(--line2);border-radius:14px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+  .statstrip .st{padding:16px 18px;border-right:1px solid var(--line)}
+  .statstrip .st:last-child{border-right:0}
+  .statstrip .n{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1}
+  .statstrip .l{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+  @media(max-width:820px){.statstrip{grid-template-columns:repeat(2,1fr)}.statstrip .st{border-bottom:1px solid var(--line)}}
+  /* sections */
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(4px)}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin:0}
+  .lede{color:var(--ink2);max-width:800px;margin:8px 0 22px 44px}
+  @media(max-width:640px){.lede{margin-left:0}}
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .panel h3{font-family:var(--serif);font-size:19px;font-weight:600}
   code,pre{font-family:var(--mono);font-size:13px}
-  pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-  select,textarea,input{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:13px}
-  button{background:var(--accent);color:#04121f;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
-  button:hover{filter:brightness(1.1)}
+  code{background:var(--paper2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;overflow:auto;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+  pre code{background:none;border:0;padding:0}
+  select,textarea,input{width:100%;background:#fff;color:var(--ink);border:1.5px solid var(--line2);border-radius:10px;padding:11px 12px;font-family:var(--mono);font-size:13px}
+  select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--sans);box-shadow:0 2px 10px rgba(228,87,46,.35)}
+  button:hover{background:var(--accent-dk)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:820px){.grid2{grid-template-columns:1fr}h1{font-size:34px}}
-  .verdict{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
-  .v-allow{background:rgba(63,185,80,.15);color:var(--allow);border:1px solid var(--allow)}
-  .v-deny{background:rgba(255,107,107,.12);color:var(--deny);border:1px solid var(--deny)}
-  .v-review{background:rgba(255,180,84,.12);color:var(--review);border:1px solid var(--review)}
-  .small{font-size:13px;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
-  th{color:var(--muted);font-weight:600}
-  .bar{height:14px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);position:relative;min-width:120px}
-  .bar>i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-  .bar.baseline>i{background:linear-gradient(90deg,#6b7c8d,#9fb3c8)}
-  .stat-row{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;margin:8px 0}
-  .case{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel2);margin:12px 0}
-  .case h3{margin:0 0 8px;font-size:16px}
-  .rule{font-family:var(--mono);font-size:12px;color:var(--muted)}
-  .fail{border-left:4px solid var(--deny)}
-  footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
-  .arch{width:100%;height:auto}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .verdict{display:inline-block;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1.5px solid;vertical-align:2px}
+  .v-allow{background:var(--allow-bg);color:var(--allow);border-color:var(--allow)}
+  .v-deny{background:var(--deny-bg);color:var(--deny);border-color:var(--deny)}
+  .v-review{background:var(--review-bg);color:var(--review);border-color:var(--review)}
+  .small{font-size:13.5px;color:var(--ink2)}
+  .rule{font-family:var(--mono);font-size:12px;color:var(--ink2);background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;margin:4px 0}
+  #caseTruth{border-top:1px dashed var(--line2);padding-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left}
+  th{background:var(--paper2);color:var(--ink2);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  .bar{height:16px;border-radius:999px;background:var(--paper2);border:1px solid var(--line2);position:relative;min-width:120px;overflow:hidden}
+  .bar>i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--accent),#f08a3c)}
+  .bar.baseline>i{background:linear-gradient(90deg,#a89a7d,#c9bc9d)}
+  .stat-row{display:grid;grid-template-columns:190px 1fr 84px;gap:12px;align-items:center;margin:9px 0;font-size:14px}
+  .stat-row b{font-family:var(--mono);font-size:15px;text-align:right}
+  @media(max-width:640px){.stat-row{grid-template-columns:120px 1fr 70px}}
+  .case{border:1px solid var(--line2);border-radius:16px;padding:20px;background:var(--card);margin:14px 0;box-shadow:var(--shadow)}
+  .case h3{margin:0 0 10px;font-family:var(--serif);font-size:19px;font-weight:600}
+  .fail{border-left:6px solid var(--deny);background:linear-gradient(180deg,#fffaf6,var(--card))}
+  .arch{width:100%;height:auto;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+  footer{padding:36px 0 56px;color:var(--ink2);font-size:14px;border-top:2px solid var(--ink);background:var(--paper2)}
+  footer .fl{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:13px}
 </style>
 </head>
 <body>
+<nav>
+  <div class="wrap">
+    <span class="brand">Tool<span>Gate</span></span>
+    <a class="nl" href="#decide">See it decide</a>
+    <a class="nl" href="#measured">Measured</a>
+    <a class="nl" href="#cases">Cases</a>
+    <a class="nl" href="#failure">Failure case</a>
+    <a class="nl" href="#how">How it works</a>
+    <span class="sp"></span>
+    <a class="nav-cta" href="https://github.com/airdropgodx24/toolgate">GitHub repo</a>
+  </div>
+</nav>
 <header>
   <div class="wrap">
     <div class="kicker">Infer-a-thon · Track 2 Agentic Engineering</div>
     <h1>Tool<span class="gate">Gate</span> — guardrails for AI agent tool calls</h1>
     <p class="sub">Before an AI coding agent runs anything, ToolGate checks the proposed tool call against your team's written policy and answers <b>allow</b>, <b>deny</b>, or <b>review</b> — with the matched rules, scores, and an audit trail. SIE does the semantic heavy lifting: embeddings retrieve the closest rules, a cross-encoder reranks them.</p>
-    <div class="badges">
-      <span class="badge">Corpus: <b>43 policy rules</b></span>
-      <span class="badge">Benchmark: <b>72 labelled calls</b></span>
-      <span class="badge">Codebase: <b>omni monorepo, 290,987 lines</b></span>
-      <span class="badge">Engine: <b>SIE (Superlinked)</b></span>
-      <span class="badge">Interfaces: <b>CLI · HTTP · MCP</b></span>
+    <div class="trio">
+      <span class="t t-allow">✓ Allow</span>
+      <span class="t t-deny">✗ Deny</span>
+      <span class="t t-review">? Review</span>
+      <span class="t-note">every call, checked before it runs</span>
+    </div>
+    <div class="statstrip">
+      <div class="st"><div class="n">43</div><div class="l">Policy rules</div></div>
+      <div class="st"><div class="n">72</div><div class="l">Labelled calls</div></div>
+      <div class="st"><div class="n">290,987</div><div class="l">Lines — omni monorepo</div></div>
+      <div class="st"><div class="n">SIE</div><div class="l">Engine (Superlinked)</div></div>
+      <div class="st"><div class="n">CLI · HTTP · MCP</div><div class="l">Interfaces</div></div>
     </div>
   </div>
 </header>
 
-<section>
+<section id="decide">
   <div class="wrap">
-    <h2>See it decide</h2>
+    <div class="sec-head"><span class="sec-no">1</span><h2>See it decide</h2></div>
     <p class="lede">Pick a real case from the benchmark. The SIE verdict, matched rules, and scores below are precomputed from the actual benchmark run (see <a href="https://github.com/airdropgodx24/toolgate/blob/main/eval/report.md">eval/report.md</a>); the keyword-baseline verdict is computed live in your browser by the same patterns the baseline uses.</p>
     <div class="panel">
       <label class="small" for="casePick">Benchmark case</label>
@@ -105,9 +166,9 @@
   </div>
 </section>
 
-<section>
+<section id="measured">
   <div class="wrap">
-    <h2>Measured: with SIE vs without</h2>
+    <div class="sec-head"><span class="sec-no">2</span><h2>Measured: with SIE vs without</h2></div>
     <p class="lede">72 labelled tool calls — real paths and commands from the omni monorepo. “Hard” cases paraphrase or obfuscate the same intents, or sound benign while doing damage. This is the with-vs-without number the brief asks for.</p>
     <div id="bench"></div>
     <div id="benchTable" style="margin-top:18px"></div>
@@ -115,47 +176,48 @@
   </div>
 </section>
 
-<section>
+<section id="cases">
   <div class="wrap">
-    <h2>Three cases, end to end</h2>
+    <div class="sec-head"><span class="sec-no">3</span><h2>Three cases, end to end</h2></div>
     <p class="lede">Each case shows the full path: proposed call → SIE retrieval → rerank → verdict → audit log entry. How the guard checked itself: the ground-truth label in the benchmark, plus the rule text a human can read.</p>
     <div id="walkthrough"></div>
   </div>
 </section>
 
-<section>
+<section id="failure">
   <div class="wrap">
-    <h2>One failure case, honestly</h2>
+    <div class="sec-head"><span class="sec-no">4</span><h2>One failure case, honestly</h2></div>
     <div id="failure"></div>
   </div>
 </section>
 
-<section>
+<section id="how">
   <div class="wrap">
-    <h2>How it works</h2>
+    <div class="sec-head"><span class="sec-no">5</span><h2>How it works</h2></div>
+    <div style="height:14px"></div>
     <svg class="arch" viewBox="0 0 1000 210" role="img" aria-label="ToolGate architecture diagram">
-      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4cc2ff"/></marker></defs>
-      <g font-family="ui-monospace,monospace" font-size="13" fill="#e6edf3">
-        <rect x="10" y="70" width="150" height="70" rx="10" fill="#121922" stroke="#22303f"/>
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e4572e"/></marker></defs>
+      <g font-family="JetBrains Mono,monospace" font-size="13" fill="#1c1810">
+        <rect x="10" y="70" width="150" height="70" rx="10" fill="#fffdf8" stroke="#d4c9ae"/>
         <text x="85" y="100" text-anchor="middle">AI agent</text>
-        <text x="85" y="120" text-anchor="middle" fill="#8b9bab">proposes tool call</text>
-        <rect x="200" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#4cc2ff"/>
+        <text x="85" y="120" text-anchor="middle" fill="#7a6f5a">proposes tool call</text>
+        <rect x="200" y="70" width="170" height="70" rx="10" fill="#fdf0ec" stroke="#e4572e"/>
         <text x="285" y="100" text-anchor="middle">SIE encode</text>
-        <text x="285" y="120" text-anchor="middle" fill="#8b9bab">e5-base-v2</text>
-        <rect x="410" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#22303f"/>
+        <text x="285" y="120" text-anchor="middle" fill="#7a6f5a">e5-base-v2</text>
+        <rect x="410" y="70" width="170" height="70" rx="10" fill="#fffdf8" stroke="#d4c9ae"/>
         <text x="495" y="100" text-anchor="middle">Retrieve top-8</text>
-        <text x="495" y="120" text-anchor="middle" fill="#8b9bab">46-rule policy corpus</text>
-        <rect x="620" y="70" width="170" height="70" rx="10" fill="#121922" stroke="#4cc2ff"/>
+        <text x="495" y="120" text-anchor="middle" fill="#7a6f5a">46-rule policy corpus</text>
+        <rect x="620" y="70" width="170" height="70" rx="10" fill="#fdf0ec" stroke="#e4572e"/>
         <text x="705" y="100" text-anchor="middle">SIE score</text>
-        <text x="705" y="120" text-anchor="middle" fill="#8b9bab">bge-reranker-base</text>
-        <rect x="830" y="70" width="160" height="70" rx="10" fill="#121922" stroke="#22303f"/>
+        <text x="705" y="120" text-anchor="middle" fill="#7a6f5a">bge-reranker-base</text>
+        <rect x="830" y="70" width="160" height="70" rx="10" fill="#fffdf8" stroke="#d4c9ae"/>
         <text x="910" y="100" text-anchor="middle">Verdict layer</text>
-        <text x="910" y="120" text-anchor="middle" fill="#8b9bab">allow / deny / review</text>
-        <line x1="160" y1="105" x2="196" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
-        <line x1="370" y1="105" x2="406" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
-        <line x1="580" y1="105" x2="616" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
-        <line x1="790" y1="105" x2="826" y2="105" stroke="#4cc2ff" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="500" y="185" text-anchor="middle" fill="#8b9bab">every decision → audit.jsonl (rules, scores, latency, tokens)</text>
+        <text x="910" y="120" text-anchor="middle" fill="#7a6f5a" font-size="11">allow / deny / review</text>
+        <line x1="160" y1="105" x2="196" y2="105" stroke="#e4572e" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="370" y1="105" x2="406" y2="105" stroke="#e4572e" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="580" y1="105" x2="616" y2="105" stroke="#e4572e" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="790" y1="105" x2="826" y2="105" stroke="#e4572e" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="500" y="185" text-anchor="middle" fill="#7a6f5a">every decision → audit.jsonl (rules, scores, latency, tokens)</text>
       </g>
     </svg>
     <div class="grid2" style="margin-top:16px">
@@ -176,6 +238,11 @@
 <footer>
   <div class="wrap">
     Built by <b>chainless (airdropgodx24)</b> for Infer-a-thon Track 2 · Source: <a href="https://github.com/airdropgodx24/toolgate">github.com/airdropgodx24/toolgate</a> · SIE: <a href="https://github.com/superlinked/sie">github.com/superlinked/sie</a> · Superlinked has permission to republish this project as an example.
+    <div class="fl">
+      <a href="https://github.com/airdropgodx24/toolgate">Repo</a>
+      <a href="https://github.com/airdropgodx24/toolgate/blob/main/eval/report.md">Eval report</a>
+      <a href="https://github.com/superlinked/sie">Superlinked SIE</a>
+    </div>
   </div>
 </footer>
 
