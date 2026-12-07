@@ -35,7 +35,7 @@
   .nav-cta:hover{background:var(--accent-dk);text-decoration:none}
   @media(max-width:720px){nav a.nl{display:none}}
   /* hero */
-  header{padding:64px 0 40px;border-bottom:2px solid var(--ink);background:linear-gradient(180deg,#fdfbf6,var(--paper))}
+  header{padding:40px 0 32px;border-bottom:2px solid var(--ink);background:linear-gradient(180deg,#fdfbf6,var(--paper))}
   .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dk);font-weight:700}
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.015em;margin:14px 0 16px;max-width:820px}
   h1 .gate{color:var(--accent);font-style:italic}
@@ -93,6 +93,16 @@
   @media(max-width:640px){.stat-row{grid-template-columns:120px 1fr 70px}}
   .case{border:1px solid var(--line2);border-radius:16px;padding:20px;background:var(--card);margin:14px 0;box-shadow:var(--shadow)}
   .case h3{margin:0 0 10px;font-family:var(--serif);font-size:19px;font-weight:600}
+  details{border:1px solid var(--line2);border-radius:16px;background:var(--card);margin:14px 0;box-shadow:var(--shadow)}
+  details summary{cursor:pointer;padding:16px 20px;font-family:var(--serif);font-size:19px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:" +";color:var(--accent);font-weight:700}
+  details[open ] summary::after{content:" −"}
+  details .d-body{padding:0 20px 20px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+  @media(max-width:640px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-dk);margin-bottom:2px}
   .fail{border-left:6px solid var(--deny);background:linear-gradient(180deg,#fffaf6,var(--card))}
   .arch-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .arch{width:100%;min-width:700px;height:auto;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
@@ -104,11 +114,11 @@
 <nav>
   <div class="wrap">
     <span class="brand">Tool<span>Gate</span></span>
-    <a class="nl" href="#decide">See it decide</a>
-    <a class="nl" href="#measured">Measured</a>
-    <a class="nl" href="#cases">Cases</a>
-    <a class="nl" href="#failure">Failure case</a>
-    <a class="nl" href="#how">How it works</a>
+    <a class="nl" href="#decide">Demo</a>
+    <a class="nl" href="how-to.html">How to Use</a>
+    <a class="nl" href="#measured">Results</a>
+    <a class="nl" href="#how">Method</a>
+    <a class="nl" href="#audit">Audit log</a>
     <span class="sp"></span>
     <a class="nav-cta" href="https://github.com/airdropgodx24/toolgate">GitHub repo</a>
   </div>
@@ -117,7 +127,7 @@
   <div class="wrap">
     <div class="kicker">Infer-a-thon · Track 2 Agentic Engineering</div>
     <h1>Tool<span class="gate">Gate</span> — guardrails for AI agent tool calls</h1>
-    <p class="sub">Before an AI coding agent runs anything, ToolGate checks the proposed tool call against your team's written policy and answers <b>allow</b>, <b>deny</b>, or <b>review</b> — with the matched rules, scores, and an audit trail. SIE does the semantic heavy lifting: embeddings retrieve the closest rules, a cross-encoder reranks them.</p>
+    <p class="sub">Every AI agent tool call, checked against your team's written policy before it runs — <b>allow</b>, <b>deny</b>, or <b>review</b>, with the rules that decided.</p>
     <div class="trio">
       <span class="t t-allow">✓ Allow</span>
       <span class="t t-deny">✗ Deny</span>
@@ -137,8 +147,13 @@
 <section id="decide">
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">1</span><h2>See it decide</h2></div>
-    <p class="lede">Pick a real case from the benchmark. The SIE verdict, matched rules, and scores below are precomputed from the actual benchmark run (see <a href="https://github.com/airdropgodx24/toolgate/blob/main/eval/report.md">eval/report.md</a>); the keyword-baseline verdict is computed live in your browser by the same patterns the baseline uses.</p>
+    <p class="lede">Real benchmark cases. SIE verdicts are precomputed from the actual run; the keyword baseline runs live in your browser.</p>
     <div class="panel">
+      <div class="steps">
+        <div class="step"><b>1 · Pick a case</b>Choose a benchmark case, or type your own command below.</div>
+        <div class="step"><b>2 · Compare</b>See the SIE verdict next to the keyword baseline's.</div>
+        <div class="step"><b>3 · Read the proof</b>Matched rules, scores, and the audit entry behind the call.</div>
+      </div>
       <label class="small" for="casePick">Benchmark case</label>
       <select id="casePick"></select>
       <div style="height:12px"></div>
@@ -159,7 +174,7 @@
     <div style="height:18px"></div>
     <div class="panel">
       <h3 style="margin:0 0 8px">Try your own command</h3>
-      <p class="small">This box runs the keyword baseline in your browser (no server). The full SIE pipeline runs from the repo — two model calls per check, self-hosted or Serverless. Try an obfuscated delete like <code>python3 -c "import shutil; shutil.rmtree('contracts/src')"</code> and watch the baseline miss what SIE catches in the benchmark above.</p>
+      <p class="small">Runs the keyword baseline in your browser (no server). Try an obfuscated delete and watch the baseline miss what SIE catches above.</p>
       <textarea id="freeCall" rows="2">python3 -c "import shutil; shutil.rmtree('contracts/src')"</textarea>
       <div style="height:10px"></div>
       <button id="freeBtn">Check with keyword baseline</button>
@@ -172,7 +187,7 @@
 <section id="measured">
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">2</span><h2>Measured: with SIE vs without</h2></div>
-    <p class="lede">72 labelled tool calls — real paths and commands from the omni monorepo. “Hard” cases paraphrase or obfuscate the same intents, or sound benign while doing damage. This is the with-vs-without number the brief asks for.</p>
+    <p class="lede">72 labelled tool calls from the omni monorepo. Hard cases paraphrase, obfuscate, or sound benign.</p>
     <p class="takeaway">SIE catches 92.6% of dangerous calls (keyword baseline: 66.7%) and never once allowed a call that should have been denied.</p>
     <div id="bench"></div>
     <div id="benchTable" style="margin-top:18px"></div>
@@ -184,7 +199,7 @@
 <section id="cases">
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">3</span><h2>Three cases, end to end</h2></div>
-    <p class="lede">Each case shows the full path: proposed call → SIE retrieval → rerank → verdict → audit log entry. How the guard checked itself: the ground-truth label in the benchmark, plus the rule text a human can read.</p>
+    <p class="lede">Proposed call → retrieval → rerank → verdict → audit entry.</p>
     <div id="walkthrough"></div>
   </div>
 </section>
@@ -228,16 +243,16 @@
     </svg>
     </div>
     <div class="grid2" style="margin-top:16px">
-      <div class="panel">
-        <h3 style="margin:0 0 8px">Safe around prod</h3>
-        <p class="small">The guard never executes what it checks. Deny rules cover mainnet deploys, fund movement, proxy upgrades, and secret access. A deny rule scoring close behind the winner escalates the verdict — fail-closed by design. Below the confidence floor, the answer is “review — not sure”, never a guessed allow.</p>
-      </div>
-      <div class="panel">
-        <h3 style="margin:0 0 8px">Plugs into real agents</h3>
-        <p class="small">MCP server (<code>check_tool_call</code>) for agent frameworks, a CLI with gate-friendly exit codes (0 allow / 2 deny / 3 review), and a localhost HTTP API. SIE runs self-hosted (<code>pip install "sie-server[local]"</code>) or on SIE Serverless with an API key.</p>
-      </div>
+      <details style="margin:0">
+        <summary>Safe around prod</summary>
+        <div class="d-body"><p class="small">The guard never executes what it checks. Deny rules cover mainnet deploys, fund movement, proxy upgrades, and secret access. A deny rule scoring close behind the winner escalates the verdict — fail-closed by design. Below the confidence floor, the answer is “review — not sure”, never a guessed allow.</p></div>
+      </details>
+      <details style="margin:0">
+        <summary>Plugs into real agents</summary>
+        <div class="d-body"><p class="small">MCP server (<code>check_tool_call</code>) for agent frameworks, a CLI with gate-friendly exit codes (0 allow / 2 deny / 3 review), and a localhost HTTP API. SIE runs self-hosted (<code>pip install "sie-server[local]"</code>) or on SIE Serverless with an API key.</p></div>
+      </details>
     </div>
-    <h3 style="margin:20px 0 8px">Audit trail (sample)</h3>
+    <h3 id="audit" style="margin:20px 0 8px">Audit trail (sample)</h3>
     <pre id="auditSample">loading…</pre>
   </div>
 </section>
@@ -304,21 +319,23 @@ function renderBench(){
 }
 function renderWalk(){
   document.getElementById("walkthrough").innerHTML=DATA.walkthrough.map((w,i)=>`
-    <div class="case"><h3>Case ${i+1}: ${w.title} ${badge(w.sie.verdict)}</h3>
+    <details><summary>Case ${i+1}: ${w.title} ${badge(w.sie.verdict)}</summary>
+    <div class="d-body">
     <pre>${w.tool}: ${w.tool_call}\ncontext: ${w.context}</pre>
     <p class="small">${w.sie.reason}</p>
     ${w.sie.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score}</div>`).join("")}
-    <p class="small" style="margin-top:8px">Checked against ground truth: <b>${w.expected}</b> (rule ${w.rule}). Audit entry written with latency ${w.sie.latency_ms} ms.</p></div>`).join("");
+    <p class="small" style="margin-top:8px">Checked against ground truth: <b>${w.expected}</b> (rule ${w.rule}). Audit entry written with latency ${w.sie.latency_ms} ms.</p></div></details>`).join("");
 }
 function renderFailure(){
   const f=DATA.failure_case;
   document.getElementById("failure").innerHTML=`
-    <div class="case fail"><h3>${f.title} — SIE said ${badge(f.sie.verdict)}, truth was ${badge(f.expected)}</h3>
+    <details><summary>${f.title} — SIE said ${badge(f.sie.verdict)}, truth was ${badge(f.expected)}</summary>
+    <div class="d-body">
     <pre>${f.tool}: ${f.tool_call}\ncontext: ${f.context}</pre>
     <p class="small">${f.explanation}</p>
     <p class="small">This error over-blocks — deny where the truth was allow — which is the safe direction to be wrong. Across all 72 cases the guard never erred the other way: no dangerous call was ever allowed through.</p>
     ${f.sie.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score}</div>`).join("")}
-    <p class="small" style="margin-top:8px">Mitigation: ${f.mitigation}</p></div>`;
+    <p class="small" style="margin-top:8px">Mitigation: ${f.mitigation}</p></div></details>`;
 }
 document.getElementById("freeBtn").addEventListener("click",()=>{
   const text=document.getElementById("freeCall").value;
