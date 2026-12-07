@@ -8,6 +8,7 @@ Superlinked has permission to republish this project as an example.
 # ToolGate — guardrails for AI agent tool calls
 
 **Live demo:** https://airdropgodx24.github.io/toolgate/
+**Demo video:** https://youtu.be/FIMjSWL9aPA
 **Built for:** Infer-a-thon Track 2 (Agentic Engineering), Superlinked × Geek Room.
 **Author:** chainless (airdropgodx24)
 
