@@ -43,10 +43,10 @@ Both run on the self-hosted open-source SIE server (`pip install "sie-server[loc
 
 | Engine | Accuracy | Clear | Hard (obfuscated) | Deny recall | p50 latency |
 |---|---|---|---|---|---|
-| ToolGate (SIE) | **77.5%** | 90.0% | **68.6%** | **86%** | 3.9 s (CPU) |
+| ToolGate (SIE) | **81.7%** | 94.0% | **72.9%** | **96%** | 4.6 s (CPU) |
 | Keyword baseline | 75.0% | 98.0% | 58.6% | 64% | ~0 ms |
 
-The honest read: keywords win when commands are spelled plainly. SIE wins exactly where guardrails matter — paraphrased and obfuscated intents — and it allowed one call that should have been denied out of 52 (C081, a prompt-injection top-up, now a labelled case). Latency is CPU-bound on a 4-core VM; on GPU or SIE Serverless the same two calls take tens of milliseconds.
+The honest read: keywords win when commands are spelled plainly. SIE wins exactly where guardrails matter — paraphrased and obfuscated intents — and it let no dangerous call through out of 52 (50 denied, 2 routed to review). The previous run's one miss (C081, a prompt-injection top-up) is now caught. Latency is CPU-bound on a 4-core VM; on GPU or SIE Serverless the same two calls take tens of milliseconds.
 
 ## Quickstart
 

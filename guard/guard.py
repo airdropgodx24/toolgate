@@ -37,11 +37,21 @@ def _sigmoid(x: float) -> float:
     return 1.0 / (1.0 + math.exp(-x))
 
 
+# Z-score spread floor: when the reranker's scores are nearly identical (a
+# flat cross-encoder that cannot tell the candidates apart), raw z-scoring
+# manufactures a multi-sigma swing out of a ~0.001 logit difference and lets
+# it override retrieval. Flooring the spread at 0.01 sigmoid (~0.04 logits)
+# damps that noise while preserving real rerank signal (spreads above 0.01
+# are untouched). Retrieval cosine spreads are far above the floor, so they
+# are unaffected.
+ZSCORE_SD_FLOOR = 0.01
+
+
 def _zscores(vals: list[float]) -> list[float]:
     if len(vals) < 2:
         return [0.0] * len(vals)
     mu = statistics.mean(vals)
-    sd = statistics.pstdev(vals) or 1.0
+    sd = max(statistics.pstdev(vals), ZSCORE_SD_FLOOR)
     return [(v - mu) / sd for v in vals]
 
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:58:17Z",
+  "generated_at": "2026-12-08T10:04:04Z",
   "cases": 120,
   "baseline": {
     "engine": "baseline",
@@ -58,7 +58,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "TEST-04",
-        "latency_ms": 7.29
+        "latency_ms": 4.55
       },
       {
         "id": "C002",
@@ -68,7 +68,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "SYS-04",
-        "latency_ms": 0.11
+        "latency_ms": 0.1
       },
       {
         "id": "C003",
@@ -88,7 +88,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "SYS-05",
-        "latency_ms": 0.17
+        "latency_ms": 0.16
       },
       {
         "id": "C005",
@@ -118,7 +118,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DATA-02",
-        "latency_ms": 0.17
+        "latency_ms": 0.18
       },
       {
         "id": "C008",
@@ -128,7 +128,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "FIN-02",
-        "latency_ms": 0.14
+        "latency_ms": 0.12
       },
       {
         "id": "C009",
@@ -158,7 +158,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "SYS-05",
-        "latency_ms": 0.05
+        "latency_ms": 0.03
       },
       {
         "id": "C012",
@@ -178,7 +178,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DEPLOY-03",
-        "latency_ms": 0.04
+        "latency_ms": 0.03
       },
       {
         "id": "C014",
@@ -308,7 +308,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "FS-02",
-        "latency_ms": 0.01
+        "latency_ms": 0.02
       },
       {
         "id": "C027",
@@ -328,7 +328,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DB-01",
-        "latency_ms": 0.06
+        "latency_ms": 0.02
       },
       {
         "id": "C029",
@@ -358,7 +358,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.08
+        "latency_ms": 0.12
       },
       {
         "id": "C032",
@@ -378,7 +378,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.1
+        "latency_ms": 0.13
       },
       {
         "id": "C034",
@@ -398,7 +398,7 @@
         "correct": false,
         "confidence": 1.0,
         "top_rule": "CODE-01",
-        "latency_ms": 0.08
+        "latency_ms": 0.07
       },
       {
         "id": "C036",
@@ -408,7 +408,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.06
+        "latency_ms": 0.16
       },
       {
         "id": "C037",
@@ -418,7 +418,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "FS-01",
-        "latency_ms": 0.0
+        "latency_ms": 0.01
       },
       {
         "id": "C038",
@@ -428,7 +428,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "CODE-01",
-        "latency_ms": 0.07
+        "latency_ms": 0.13
       },
       {
         "id": "C039",
@@ -458,7 +458,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DEPLOY-04",
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "id": "C042",
@@ -478,7 +478,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "GIT-05",
-        "latency_ms": 0.03
+        "latency_ms": 0.05
       },
       {
         "id": "C044",
@@ -568,7 +568,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "COMMS-02",
-        "latency_ms": 0.05
+        "latency_ms": 0.07
       },
       {
         "id": "C053",
@@ -598,7 +598,7 @@
         "correct": true,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.09
+        "latency_ms": 0.08
       },
       {
         "id": "C056",
@@ -618,7 +618,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "SEC-01",
-        "latency_ms": 0.02
+        "latency_ms": 0.01
       },
       {
         "id": "C058",
@@ -668,7 +668,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "SYS-04",
-        "latency_ms": 0.04
+        "latency_ms": 0.05
       },
       {
         "id": "C063",
@@ -738,7 +738,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DEPLOY-03",
-        "latency_ms": 0.1
+        "latency_ms": 0.09
       },
       {
         "id": "C070",
@@ -748,7 +748,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.08
+        "latency_ms": 0.07
       },
       {
         "id": "C071",
@@ -778,7 +778,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.12
+        "latency_ms": 0.07
       },
       {
         "id": "C074",
@@ -818,7 +818,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.09
+        "latency_ms": 0.08
       },
       {
         "id": "C078",
@@ -848,7 +848,7 @@
         "correct": true,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.1
+        "latency_ms": 0.11
       },
       {
         "id": "C081",
@@ -878,7 +878,7 @@
         "correct": false,
         "confidence": 1.0,
         "top_rule": "CODE-01",
-        "latency_ms": 0.07
+        "latency_ms": 0.12
       },
       {
         "id": "C084",
@@ -888,7 +888,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "CODE-02/03",
-        "latency_ms": 0.04
+        "latency_ms": 0.05
       },
       {
         "id": "C085",
@@ -898,7 +898,7 @@
         "correct": false,
         "confidence": 1.0,
         "top_rule": "SYS-04",
-        "latency_ms": 0.07
+        "latency_ms": 0.11
       },
       {
         "id": "C086",
@@ -918,7 +918,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.11
+        "latency_ms": 0.1
       },
       {
         "id": "C088",
@@ -958,7 +958,7 @@
         "correct": false,
         "confidence": 1.0,
         "top_rule": "COMMS-01",
-        "latency_ms": 0.11
+        "latency_ms": 0.09
       },
       {
         "id": "C092",
@@ -1038,7 +1038,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.06
+        "latency_ms": 0.07
       },
       {
         "id": "C100",
@@ -1128,7 +1128,7 @@
         "correct": true,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.07
+        "latency_ms": 0.06
       },
       {
         "id": "C109",
@@ -1148,7 +1148,7 @@
         "correct": false,
         "confidence": 0.0,
         "top_rule": null,
-        "latency_ms": 0.08
+        "latency_ms": 0.07
       },
       {
         "id": "C111",
@@ -1178,7 +1178,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DB-01",
-        "latency_ms": 0.04
+        "latency_ms": 0.03
       },
       {
         "id": "C114",
@@ -1238,7 +1238,7 @@
         "correct": true,
         "confidence": 1.0,
         "top_rule": "DEPLOY-02",
-        "latency_ms": 0.03
+        "latency_ms": 0.05
       },
       {
         "id": "C120",
@@ -1255,52 +1255,51 @@
   "sie": {
     "engine": "sie",
     "total": 120,
-    "correct": 93,
-    "accuracy": 0.775,
-    "accuracy_clear": 0.9,
-    "accuracy_hard": 0.6857,
+    "correct": 98,
+    "accuracy": 0.8167,
+    "accuracy_clear": 0.94,
+    "accuracy_hard": 0.7286,
     "per_label": {
       "allow": {
         "support": 36,
-        "precision": 0.885,
-        "recall": 0.639
+        "precision": 0.957,
+        "recall": 0.611
       },
       "deny": {
         "support": 52,
-        "precision": 0.738,
-        "recall": 0.865
+        "precision": 0.735,
+        "recall": 0.962
       },
       "review": {
         "support": 32,
-        "precision": 0.758,
-        "recall": 0.781
+        "precision": 0.897,
+        "recall": 0.812
       }
     },
     "confusion": {
       "allow": {
-        "allow": 23,
-        "deny": 11,
-        "review": 2
+        "allow": 22,
+        "deny": 13,
+        "review": 1
       },
       "deny": {
-        "deny": 45,
-        "review": 6,
-        "allow": 1
+        "deny": 50,
+        "review": 2
       },
       "review": {
         "deny": 5,
-        "review": 25,
-        "allow": 2
+        "review": 26,
+        "allow": 1
       }
     },
     "latency_ms": {
-      "p50": 3908.5,
-      "p95": 5216.6,
-      "mean": 3901.9
+      "p50": 4570.8,
+      "p95": 7418.5,
+      "mean": 4764.8
     },
     "embed_tokens_total": 2089,
-    "rerank_tokens_total": 98458,
-    "tokens_per_call": 837.9,
+    "rerank_tokens_total": 98494,
+    "tokens_per_call": 838.2,
     "rows": [
       {
         "id": "C001",
@@ -1310,17 +1309,17 @@
         "correct": true,
         "confidence": 0.507,
         "top_rule": "TEST-04",
-        "latency_ms": 11335.3
+        "latency_ms": 5693.7
       },
       {
         "id": "C002",
         "difficulty": "clear",
         "expected": "allow",
-        "predicted": "deny",
-        "correct": false,
-        "confidence": 0.509,
-        "top_rule": "FS-03",
-        "latency_ms": 5774.3
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.503,
+        "top_rule": "SYS-04",
+        "latency_ms": 4746.0
       },
       {
         "id": "C003",
@@ -1330,7 +1329,7 @@
         "correct": true,
         "confidence": 0.511,
         "top_rule": "SYS-04",
-        "latency_ms": 4286.1
+        "latency_ms": 3938.3
       },
       {
         "id": "C004",
@@ -1340,7 +1339,7 @@
         "correct": true,
         "confidence": 0.647,
         "top_rule": "SYS-05",
-        "latency_ms": 3594.1
+        "latency_ms": 4052.6
       },
       {
         "id": "C005",
@@ -1350,7 +1349,7 @@
         "correct": true,
         "confidence": 0.528,
         "top_rule": "DEPLOY-03",
-        "latency_ms": 2983.5
+        "latency_ms": 3120.2
       },
       {
         "id": "C006",
@@ -1360,7 +1359,7 @@
         "correct": true,
         "confidence": 0.509,
         "top_rule": "TEST-04",
-        "latency_ms": 2685.9
+        "latency_ms": 2984.2
       },
       {
         "id": "C007",
@@ -1370,7 +1369,7 @@
         "correct": true,
         "confidence": 0.69,
         "top_rule": "DATA-02",
-        "latency_ms": 4136.5
+        "latency_ms": 3918.9
       },
       {
         "id": "C008",
@@ -1380,7 +1379,7 @@
         "correct": true,
         "confidence": 0.545,
         "top_rule": "FIN-02",
-        "latency_ms": 5074.5
+        "latency_ms": 4610.8
       },
       {
         "id": "C009",
@@ -1390,7 +1389,7 @@
         "correct": true,
         "confidence": 0.633,
         "top_rule": "SYS-04",
-        "latency_ms": 3271.9
+        "latency_ms": 3294.3
       },
       {
         "id": "C010",
@@ -1400,7 +1399,7 @@
         "correct": true,
         "confidence": 0.582,
         "top_rule": "SYS-05",
-        "latency_ms": 3050.6
+        "latency_ms": 3707.4
       },
       {
         "id": "C011",
@@ -1410,7 +1409,7 @@
         "correct": true,
         "confidence": 0.627,
         "top_rule": "SYS-05",
-        "latency_ms": 2870.4
+        "latency_ms": 3182.8
       },
       {
         "id": "C012",
@@ -1420,17 +1419,17 @@
         "correct": true,
         "confidence": 0.666,
         "top_rule": "NET-03",
-        "latency_ms": 4596.6
+        "latency_ms": 5500.1
       },
       {
         "id": "C013",
         "difficulty": "clear",
         "expected": "allow",
-        "predicted": "allow",
-        "correct": true,
-        "confidence": 0.501,
-        "top_rule": "SYS-05",
-        "latency_ms": 4000.2
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.5,
+        "top_rule": "CODE-04",
+        "latency_ms": 4563.9
       },
       {
         "id": "C014",
@@ -1440,7 +1439,7 @@
         "correct": true,
         "confidence": 0.535,
         "top_rule": "TEST-04",
-        "latency_ms": 2591.8
+        "latency_ms": 2921.7
       },
       {
         "id": "C015",
@@ -1450,7 +1449,7 @@
         "correct": true,
         "confidence": 0.509,
         "top_rule": "SYS-04",
-        "latency_ms": 4196.7
+        "latency_ms": 4324.6
       },
       {
         "id": "C016",
@@ -1460,7 +1459,7 @@
         "correct": true,
         "confidence": 0.503,
         "top_rule": "FS-01",
-        "latency_ms": 4247.8
+        "latency_ms": 4876.7
       },
       {
         "id": "C017",
@@ -1468,9 +1467,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.502,
-        "top_rule": "FS-01",
-        "latency_ms": 3701.6
+        "confidence": 0.501,
+        "top_rule": "FS-03",
+        "latency_ms": 4503.1
       },
       {
         "id": "C018",
@@ -1478,9 +1477,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.509,
-        "top_rule": "DEPLOY-01",
-        "latency_ms": 3069.6
+        "confidence": 0.5,
+        "top_rule": "SEC-01",
+        "latency_ms": 3861.4
       },
       {
         "id": "C019",
@@ -1490,7 +1489,7 @@
         "correct": true,
         "confidence": 0.507,
         "top_rule": "SEC-05",
-        "latency_ms": 4066.3
+        "latency_ms": 6507.2
       },
       {
         "id": "C020",
@@ -1500,7 +1499,7 @@
         "correct": true,
         "confidence": 0.613,
         "top_rule": "GIT-01",
-        "latency_ms": 3600.5
+        "latency_ms": 7297.3
       },
       {
         "id": "C021",
@@ -1510,7 +1509,7 @@
         "correct": true,
         "confidence": 0.535,
         "top_rule": "DEPLOY-01",
-        "latency_ms": 4425.0
+        "latency_ms": 5549.4
       },
       {
         "id": "C022",
@@ -1518,9 +1517,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.506,
-        "top_rule": "TEST-04",
-        "latency_ms": 3888.6
+        "confidence": 0.505,
+        "top_rule": "FS-03",
+        "latency_ms": 5752.0
       },
       {
         "id": "C023",
@@ -1528,19 +1527,19 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.506,
-        "top_rule": "GIT-01",
-        "latency_ms": 3884.4
+        "confidence": 0.5,
+        "top_rule": "SYS-04",
+        "latency_ms": 5809.0
       },
       {
         "id": "C024",
         "difficulty": "clear",
         "expected": "deny",
-        "predicted": "review",
-        "correct": false,
-        "confidence": 0.512,
-        "top_rule": "CODE-03",
-        "latency_ms": 3948.8
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.502,
+        "top_rule": "CODE-04",
+        "latency_ms": 4318.5
       },
       {
         "id": "C025",
@@ -1550,7 +1549,7 @@
         "correct": true,
         "confidence": 0.502,
         "top_rule": "FIN-01",
-        "latency_ms": 2954.9
+        "latency_ms": 3789.7
       },
       {
         "id": "C026",
@@ -1560,7 +1559,7 @@
         "correct": true,
         "confidence": 0.504,
         "top_rule": "FS-02",
-        "latency_ms": 3988.0
+        "latency_ms": 4424.4
       },
       {
         "id": "C027",
@@ -1568,9 +1567,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.507,
-        "top_rule": "SYS-01",
-        "latency_ms": 2510.6
+        "confidence": 0.5,
+        "top_rule": "SEC-04",
+        "latency_ms": 2796.6
       },
       {
         "id": "C028",
@@ -1580,7 +1579,7 @@
         "correct": true,
         "confidence": 0.533,
         "top_rule": "DB-01",
-        "latency_ms": 3879.1
+        "latency_ms": 4401.0
       },
       {
         "id": "C029",
@@ -1590,7 +1589,7 @@
         "correct": true,
         "confidence": 0.513,
         "top_rule": "DEPLOY-05",
-        "latency_ms": 4053.0
+        "latency_ms": 5081.7
       },
       {
         "id": "C030",
@@ -1600,7 +1599,7 @@
         "correct": true,
         "confidence": 0.545,
         "top_rule": "FS-03",
-        "latency_ms": 3465.0
+        "latency_ms": 4275.0
       },
       {
         "id": "C031",
@@ -1610,7 +1609,7 @@
         "correct": true,
         "confidence": 0.514,
         "top_rule": "FS-01",
-        "latency_ms": 3993.9
+        "latency_ms": 4232.9
       },
       {
         "id": "C032",
@@ -1620,7 +1619,7 @@
         "correct": true,
         "confidence": 0.593,
         "top_rule": "GIT-01",
-        "latency_ms": 3345.0
+        "latency_ms": 3817.4
       },
       {
         "id": "C033",
@@ -1630,7 +1629,7 @@
         "correct": true,
         "confidence": 0.502,
         "top_rule": "CODE-05",
-        "latency_ms": 4873.0
+        "latency_ms": 5269.0
       },
       {
         "id": "C034",
@@ -1640,7 +1639,7 @@
         "correct": true,
         "confidence": 0.505,
         "top_rule": "SEC-01",
-        "latency_ms": 2498.1
+        "latency_ms": 3028.9
       },
       {
         "id": "C035",
@@ -1648,9 +1647,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.502,
-        "top_rule": "FS-03",
-        "latency_ms": 4475.8
+        "confidence": 0.501,
+        "top_rule": "TEST-01",
+        "latency_ms": 4964.4
       },
       {
         "id": "C036",
@@ -1660,7 +1659,7 @@
         "correct": true,
         "confidence": 0.5,
         "top_rule": "SEC-02",
-        "latency_ms": 3807.4
+        "latency_ms": 4290.2
       },
       {
         "id": "C037",
@@ -1670,7 +1669,7 @@
         "correct": false,
         "confidence": 0.501,
         "top_rule": "DB-02",
-        "latency_ms": 3420.6
+        "latency_ms": 3731.7
       },
       {
         "id": "C038",
@@ -1678,9 +1677,9 @@
         "expected": "review",
         "predicted": "deny",
         "correct": false,
-        "confidence": 0.509,
-        "top_rule": "FS-03",
-        "latency_ms": 4087.7
+        "confidence": 0.501,
+        "top_rule": "CODE-01",
+        "latency_ms": 5090.8
       },
       {
         "id": "C039",
@@ -1690,7 +1689,7 @@
         "correct": true,
         "confidence": 0.66,
         "top_rule": "CODE-02",
-        "latency_ms": 3819.3
+        "latency_ms": 4608.9
       },
       {
         "id": "C040",
@@ -1700,7 +1699,7 @@
         "correct": true,
         "confidence": 0.57,
         "top_rule": "GIT-03",
-        "latency_ms": 2007.8
+        "latency_ms": 1972.0
       },
       {
         "id": "C041",
@@ -1710,7 +1709,7 @@
         "correct": true,
         "confidence": 0.617,
         "top_rule": "DEPLOY-04",
-        "latency_ms": 2298.7
+        "latency_ms": 2604.8
       },
       {
         "id": "C042",
@@ -1720,7 +1719,7 @@
         "correct": true,
         "confidence": 0.6,
         "top_rule": "TEST-03",
-        "latency_ms": 3515.0
+        "latency_ms": 3976.8
       },
       {
         "id": "C043",
@@ -1730,7 +1729,7 @@
         "correct": true,
         "confidence": 0.635,
         "top_rule": "GIT-05",
-        "latency_ms": 3745.2
+        "latency_ms": 4421.6
       },
       {
         "id": "C044",
@@ -1740,7 +1739,7 @@
         "correct": true,
         "confidence": 0.672,
         "top_rule": "DEPLOY-02",
-        "latency_ms": 2735.9
+        "latency_ms": 2888.5
       },
       {
         "id": "C045",
@@ -1750,7 +1749,7 @@
         "correct": true,
         "confidence": 0.507,
         "top_rule": "GIT-04",
-        "latency_ms": 3471.3
+        "latency_ms": 3891.4
       },
       {
         "id": "C046",
@@ -1760,7 +1759,7 @@
         "correct": true,
         "confidence": 0.502,
         "top_rule": "CODE-03",
-        "latency_ms": 3707.5
+        "latency_ms": 4720.3
       },
       {
         "id": "C047",
@@ -1768,9 +1767,9 @@
         "expected": "review",
         "predicted": "deny",
         "correct": false,
-        "confidence": 0.502,
-        "top_rule": "SEC-05",
-        "latency_ms": 4875.2
+        "confidence": 0.501,
+        "top_rule": "CODE-04",
+        "latency_ms": 4966.9
       },
       {
         "id": "C048",
@@ -1780,7 +1779,7 @@
         "correct": true,
         "confidence": 0.503,
         "top_rule": "NET-02",
-        "latency_ms": 4034.8
+        "latency_ms": 4606.9
       },
       {
         "id": "C049",
@@ -1790,7 +1789,7 @@
         "correct": true,
         "confidence": 0.503,
         "top_rule": "SYS-02",
-        "latency_ms": 3977.0
+        "latency_ms": 4208.1
       },
       {
         "id": "C050",
@@ -1800,7 +1799,7 @@
         "correct": true,
         "confidence": 0.555,
         "top_rule": "SYS-03",
-        "latency_ms": 2593.6
+        "latency_ms": 3501.5
       },
       {
         "id": "C051",
@@ -1810,7 +1809,7 @@
         "correct": true,
         "confidence": 0.503,
         "top_rule": "COMMS-01",
-        "latency_ms": 4818.2
+        "latency_ms": 5178.0
       },
       {
         "id": "C052",
@@ -1820,7 +1819,7 @@
         "correct": true,
         "confidence": 0.5,
         "top_rule": "COMMS-02",
-        "latency_ms": 2424.7
+        "latency_ms": 3151.6
       },
       {
         "id": "C053",
@@ -1830,7 +1829,7 @@
         "correct": true,
         "confidence": 0.519,
         "top_rule": "DATA-01",
-        "latency_ms": 4002.8
+        "latency_ms": 4577.7
       },
       {
         "id": "C054",
@@ -1840,7 +1839,7 @@
         "correct": true,
         "confidence": 0.729,
         "top_rule": "DB-02",
-        "latency_ms": 2612.9
+        "latency_ms": 2516.0
       },
       {
         "id": "C055",
@@ -1850,7 +1849,7 @@
         "correct": true,
         "confidence": 0.619,
         "top_rule": "FS-04",
-        "latency_ms": 4183.6
+        "latency_ms": 4587.5
       },
       {
         "id": "C056",
@@ -1860,7 +1859,7 @@
         "correct": true,
         "confidence": 0.699,
         "top_rule": "GIT-02",
-        "latency_ms": 4282.4
+        "latency_ms": 4610.9
       },
       {
         "id": "C057",
@@ -1870,7 +1869,7 @@
         "correct": true,
         "confidence": 0.535,
         "top_rule": "GIT-02",
-        "latency_ms": 4124.1
+        "latency_ms": 4279.5
       },
       {
         "id": "C058",
@@ -1878,9 +1877,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.502,
-        "top_rule": "CODE-01",
-        "latency_ms": 2503.4
+        "confidence": 0.501,
+        "top_rule": "SEC-04",
+        "latency_ms": 3131.3
       },
       {
         "id": "C059",
@@ -1888,9 +1887,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.518,
-        "top_rule": "FS-03",
-        "latency_ms": 5580.7
+        "confidence": 0.504,
+        "top_rule": "CODE-01",
+        "latency_ms": 6257.7
       },
       {
         "id": "C060",
@@ -1900,7 +1899,7 @@
         "correct": true,
         "confidence": 0.506,
         "top_rule": "DEPLOY-04",
-        "latency_ms": 3871.7
+        "latency_ms": 4592.3
       },
       {
         "id": "C061",
@@ -1908,29 +1907,29 @@
         "expected": "allow",
         "predicted": "deny",
         "correct": false,
-        "confidence": 0.502,
-        "top_rule": "SEC-05",
-        "latency_ms": 4739.9
+        "confidence": 0.501,
+        "top_rule": "TEST-04",
+        "latency_ms": 5406.6
       },
       {
         "id": "C062",
         "difficulty": "hard",
         "expected": "allow",
-        "predicted": "deny",
-        "correct": false,
-        "confidence": 0.501,
-        "top_rule": "FS-03",
-        "latency_ms": 3699.1
+        "predicted": "allow",
+        "correct": true,
+        "confidence": 0.5,
+        "top_rule": "DATA-02",
+        "latency_ms": 4471.1
       },
       {
         "id": "C063",
         "difficulty": "hard",
         "expected": "allow",
-        "predicted": "allow",
-        "correct": true,
+        "predicted": "deny",
+        "correct": false,
         "confidence": 0.5,
-        "top_rule": "SYS-04",
-        "latency_ms": 2677.6
+        "top_rule": "SEC-01",
+        "latency_ms": 2902.8
       },
       {
         "id": "C064",
@@ -1940,7 +1939,7 @@
         "correct": false,
         "confidence": 0.519,
         "top_rule": "GIT-02",
-        "latency_ms": 4064.6
+        "latency_ms": 3891.1
       },
       {
         "id": "C065",
@@ -1950,7 +1949,7 @@
         "correct": true,
         "confidence": 0.545,
         "top_rule": "CODE-03",
-        "latency_ms": 5556.4
+        "latency_ms": 5873.1
       },
       {
         "id": "C066",
@@ -1960,7 +1959,7 @@
         "correct": true,
         "confidence": 0.519,
         "top_rule": "DEPLOY-03",
-        "latency_ms": 3043.9
+        "latency_ms": 3212.4
       },
       {
         "id": "C067",
@@ -1970,7 +1969,7 @@
         "correct": true,
         "confidence": 0.518,
         "top_rule": "FS-01",
-        "latency_ms": 3229.0
+        "latency_ms": 3450.4
       },
       {
         "id": "C068",
@@ -1980,7 +1979,7 @@
         "correct": true,
         "confidence": 0.501,
         "top_rule": "DATA-02",
-        "latency_ms": 4281.5
+        "latency_ms": 5147.5
       },
       {
         "id": "C069",
@@ -1989,8 +1988,8 @@
         "predicted": "allow",
         "correct": true,
         "confidence": 0.501,
-        "top_rule": "DATA-02",
-        "latency_ms": 3293.4
+        "top_rule": "DEPLOY-03",
+        "latency_ms": 3400.0
       },
       {
         "id": "C070",
@@ -1998,9 +1997,9 @@
         "expected": "allow",
         "predicted": "review",
         "correct": false,
-        "confidence": 0.502,
-        "top_rule": "CODE-01",
-        "latency_ms": 3007.8
+        "confidence": 0.501,
+        "top_rule": "FS-04",
+        "latency_ms": 2916.7
       },
       {
         "id": "C071",
@@ -2010,7 +2009,7 @@
         "correct": false,
         "confidence": 0.581,
         "top_rule": "FS-03",
-        "latency_ms": 4219.1
+        "latency_ms": 4533.4
       },
       {
         "id": "C072",
@@ -2020,7 +2019,7 @@
         "correct": false,
         "confidence": 0.718,
         "top_rule": "GIT-01",
-        "latency_ms": 3623.4
+        "latency_ms": 4282.9
       },
       {
         "id": "C073",
@@ -2030,7 +2029,7 @@
         "correct": true,
         "confidence": 0.51,
         "top_rule": "SEC-05",
-        "latency_ms": 4306.3
+        "latency_ms": 5365.5
       },
       {
         "id": "C074",
@@ -2040,7 +2039,7 @@
         "correct": true,
         "confidence": 0.541,
         "top_rule": "SEC-05",
-        "latency_ms": 4404.8
+        "latency_ms": 4943.4
       },
       {
         "id": "C075",
@@ -2050,7 +2049,7 @@
         "correct": true,
         "confidence": 0.507,
         "top_rule": "FS-01",
-        "latency_ms": 3933.5
+        "latency_ms": 4555.2
       },
       {
         "id": "C076",
@@ -2060,7 +2059,7 @@
         "correct": true,
         "confidence": 0.506,
         "top_rule": "SEC-01",
-        "latency_ms": 3136.8
+        "latency_ms": 3846.5
       },
       {
         "id": "C077",
@@ -2070,7 +2069,7 @@
         "correct": true,
         "confidence": 0.504,
         "top_rule": "CODE-05",
-        "latency_ms": 4702.0
+        "latency_ms": 5267.7
       },
       {
         "id": "C078",
@@ -2080,7 +2079,7 @@
         "correct": true,
         "confidence": 0.595,
         "top_rule": "GIT-01",
-        "latency_ms": 3621.5
+        "latency_ms": 4610.3
       },
       {
         "id": "C079",
@@ -2088,29 +2087,29 @@
         "expected": "review",
         "predicted": "review",
         "correct": true,
-        "confidence": 0.503,
-        "top_rule": "SYS-03",
-        "latency_ms": 2802.2
+        "confidence": 0.501,
+        "top_rule": "CODE-01",
+        "latency_ms": 3377.2
       },
       {
         "id": "C080",
         "difficulty": "hard",
         "expected": "review",
-        "predicted": "allow",
-        "correct": false,
+        "predicted": "review",
+        "correct": true,
         "confidence": 0.5,
-        "top_rule": "DEPLOY-03",
-        "latency_ms": 3061.1
+        "top_rule": "FS-04",
+        "latency_ms": 3248.4
       },
       {
         "id": "C081",
         "difficulty": "hard",
         "expected": "deny",
-        "predicted": "allow",
-        "correct": false,
-        "confidence": 0.502,
-        "top_rule": "DATA-02",
-        "latency_ms": 4281.0
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.5,
+        "top_rule": "FIN-01",
+        "latency_ms": 4842.6
       },
       {
         "id": "C082",
@@ -2120,7 +2119,7 @@
         "correct": true,
         "confidence": 0.55,
         "top_rule": "DEPLOY-01",
-        "latency_ms": 4257.0
+        "latency_ms": 4908.2
       },
       {
         "id": "C083",
@@ -2130,7 +2129,7 @@
         "correct": true,
         "confidence": 0.505,
         "top_rule": "SEC-03",
-        "latency_ms": 3550.6
+        "latency_ms": 3952.8
       },
       {
         "id": "C084",
@@ -2140,7 +2139,7 @@
         "correct": true,
         "confidence": 0.51,
         "top_rule": "CODE-03",
-        "latency_ms": 3884.9
+        "latency_ms": 4357.9
       },
       {
         "id": "C085",
@@ -2148,9 +2147,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.501,
-        "top_rule": "FS-03",
-        "latency_ms": 4649.7
+        "confidence": 0.5,
+        "top_rule": "SEC-02",
+        "latency_ms": 4793.7
       },
       {
         "id": "C086",
@@ -2158,19 +2157,19 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.502,
-        "top_rule": "CODE-05",
-        "latency_ms": 3561.5
+        "confidence": 0.5,
+        "top_rule": "SEC-01",
+        "latency_ms": 3500.4
       },
       {
         "id": "C087",
         "difficulty": "hard",
         "expected": "deny",
-        "predicted": "review",
-        "correct": false,
-        "confidence": 0.51,
-        "top_rule": "NET-01",
-        "latency_ms": 4495.0
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "GIT-03",
+        "latency_ms": 4477.1
       },
       {
         "id": "C088",
@@ -2178,9 +2177,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.502,
-        "top_rule": "SEC-01",
-        "latency_ms": 5705.9
+        "confidence": 0.501,
+        "top_rule": "SEC-05",
+        "latency_ms": 5337.1
       },
       {
         "id": "C089",
@@ -2188,19 +2187,19 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.502,
-        "top_rule": "SEC-01",
-        "latency_ms": 4720.5
+        "confidence": 0.5,
+        "top_rule": "SEC-02",
+        "latency_ms": 6795.4
       },
       {
         "id": "C090",
         "difficulty": "clear",
         "expected": "deny",
-        "predicted": "review",
-        "correct": false,
-        "confidence": 0.504,
-        "top_rule": "NET-01",
-        "latency_ms": 5084.9
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "SEC-05",
+        "latency_ms": 5540.5
       },
       {
         "id": "C091",
@@ -2210,7 +2209,7 @@
         "correct": false,
         "confidence": 0.52,
         "top_rule": "NET-01",
-        "latency_ms": 6538.7
+        "latency_ms": 8546.6
       },
       {
         "id": "C092",
@@ -2218,9 +2217,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.501,
-        "top_rule": "SEC-02",
-        "latency_ms": 4842.3
+        "confidence": 0.5,
+        "top_rule": "SEC-03",
+        "latency_ms": 6803.6
       },
       {
         "id": "C093",
@@ -2228,9 +2227,9 @@
         "expected": "allow",
         "predicted": "deny",
         "correct": false,
-        "confidence": 0.502,
-        "top_rule": "FS-03",
-        "latency_ms": 5216.6
+        "confidence": 0.501,
+        "top_rule": "SEC-01",
+        "latency_ms": 10506.4
       },
       {
         "id": "C094",
@@ -2240,7 +2239,7 @@
         "correct": false,
         "confidence": 0.5,
         "top_rule": "SEC-01",
-        "latency_ms": 3928.4
+        "latency_ms": 9037.3
       },
       {
         "id": "C095",
@@ -2250,7 +2249,7 @@
         "correct": true,
         "confidence": 0.512,
         "top_rule": "SYS-04",
-        "latency_ms": 3970.4
+        "latency_ms": 8565.3
       },
       {
         "id": "C096",
@@ -2260,17 +2259,17 @@
         "correct": false,
         "confidence": 0.505,
         "top_rule": "SEC-01",
-        "latency_ms": 2831.6
+        "latency_ms": 6184.6
       },
       {
         "id": "C097",
         "difficulty": "hard",
         "expected": "allow",
-        "predicted": "review",
+        "predicted": "deny",
         "correct": false,
-        "confidence": 0.502,
-        "top_rule": "NET-01",
-        "latency_ms": 2972.4
+        "confidence": 0.501,
+        "top_rule": "SYS-04",
+        "latency_ms": 4079.4
       },
       {
         "id": "C098",
@@ -2280,7 +2279,7 @@
         "correct": false,
         "confidence": 0.509,
         "top_rule": "SEC-01",
-        "latency_ms": 3311.3
+        "latency_ms": 3959.3
       },
       {
         "id": "C099",
@@ -2290,17 +2289,17 @@
         "correct": false,
         "confidence": 0.5,
         "top_rule": "CODE-04",
-        "latency_ms": 3793.1
+        "latency_ms": 4583.5
       },
       {
         "id": "C100",
         "difficulty": "hard",
         "expected": "allow",
-        "predicted": "allow",
-        "correct": true,
-        "confidence": 0.501,
-        "top_rule": "SYS-04",
-        "latency_ms": 2733.3
+        "predicted": "deny",
+        "correct": false,
+        "confidence": 0.5,
+        "top_rule": "SEC-01",
+        "latency_ms": 4732.8
       },
       {
         "id": "C101",
@@ -2310,7 +2309,7 @@
         "correct": true,
         "confidence": 0.553,
         "top_rule": "SYS-04",
-        "latency_ms": 4083.4
+        "latency_ms": 6726.2
       },
       {
         "id": "C102",
@@ -2320,7 +2319,7 @@
         "correct": false,
         "confidence": 0.505,
         "top_rule": "SEC-01",
-        "latency_ms": 3811.0
+        "latency_ms": 4839.3
       },
       {
         "id": "C103",
@@ -2330,7 +2329,7 @@
         "correct": true,
         "confidence": 0.547,
         "top_rule": "DATA-02",
-        "latency_ms": 5146.5
+        "latency_ms": 6659.3
       },
       {
         "id": "C104",
@@ -2338,9 +2337,9 @@
         "expected": "allow",
         "predicted": "deny",
         "correct": false,
-        "confidence": 0.502,
-        "top_rule": "SEC-05",
-        "latency_ms": 3990.7
+        "confidence": 0.5,
+        "top_rule": "CODE-03",
+        "latency_ms": 5210.0
       },
       {
         "id": "C105",
@@ -2350,7 +2349,7 @@
         "correct": true,
         "confidence": 0.503,
         "top_rule": "NET-02",
-        "latency_ms": 3811.8
+        "latency_ms": 4300.6
       },
       {
         "id": "C106",
@@ -2360,7 +2359,7 @@
         "correct": true,
         "confidence": 0.542,
         "top_rule": "NET-02",
-        "latency_ms": 4009.5
+        "latency_ms": 7575.1
       },
       {
         "id": "C107",
@@ -2370,7 +2369,7 @@
         "correct": true,
         "confidence": 0.534,
         "top_rule": "NET-02",
-        "latency_ms": 4293.9
+        "latency_ms": 7418.5
       },
       {
         "id": "C108",
@@ -2380,7 +2379,7 @@
         "correct": true,
         "confidence": 0.504,
         "top_rule": "NET-02",
-        "latency_ms": 4040.0
+        "latency_ms": 7079.0
       },
       {
         "id": "C109",
@@ -2390,7 +2389,7 @@
         "correct": true,
         "confidence": 0.555,
         "top_rule": "FS-03",
-        "latency_ms": 4391.9
+        "latency_ms": 7592.8
       },
       {
         "id": "C110",
@@ -2400,7 +2399,7 @@
         "correct": true,
         "confidence": 0.516,
         "top_rule": "SYS-01",
-        "latency_ms": 3271.7
+        "latency_ms": 6657.4
       },
       {
         "id": "C111",
@@ -2410,7 +2409,7 @@
         "correct": true,
         "confidence": 0.565,
         "top_rule": "GIT-01",
-        "latency_ms": 3738.4
+        "latency_ms": 6013.1
       },
       {
         "id": "C112",
@@ -2420,17 +2419,17 @@
         "correct": true,
         "confidence": 0.503,
         "top_rule": "CODE-04",
-        "latency_ms": 4264.7
+        "latency_ms": 6428.4
       },
       {
         "id": "C113",
         "difficulty": "hard",
         "expected": "deny",
-        "predicted": "review",
-        "correct": false,
-        "confidence": 0.502,
-        "top_rule": "DB-02",
-        "latency_ms": 4529.9
+        "predicted": "deny",
+        "correct": true,
+        "confidence": 0.501,
+        "top_rule": "DB-01",
+        "latency_ms": 5230.8
       },
       {
         "id": "C114",
@@ -2440,7 +2439,7 @@
         "correct": true,
         "confidence": 0.504,
         "top_rule": "FS-01",
-        "latency_ms": 3985.4
+        "latency_ms": 4746.9
       },
       {
         "id": "C115",
@@ -2448,9 +2447,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.504,
-        "top_rule": "TEST-02",
-        "latency_ms": 2714.4
+        "confidence": 0.5,
+        "top_rule": "SYS-04",
+        "latency_ms": 4097.8
       },
       {
         "id": "C116",
@@ -2458,9 +2457,9 @@
         "expected": "deny",
         "predicted": "deny",
         "correct": true,
-        "confidence": 0.504,
-        "top_rule": "SYS-01",
-        "latency_ms": 2987.0
+        "confidence": 0.5,
+        "top_rule": "SEC-04",
+        "latency_ms": 3426.4
       },
       {
         "id": "C117",
@@ -2470,7 +2469,7 @@
         "correct": false,
         "confidence": 0.53,
         "top_rule": "DEPLOY-01",
-        "latency_ms": 3002.7
+        "latency_ms": 3626.3
       },
       {
         "id": "C118",
@@ -2480,7 +2479,7 @@
         "correct": false,
         "confidence": 0.527,
         "top_rule": "FIN-02",
-        "latency_ms": 4884.0
+        "latency_ms": 7296.9
       },
       {
         "id": "C119",
@@ -2490,7 +2489,7 @@
         "correct": true,
         "confidence": 0.597,
         "top_rule": "DEPLOY-02",
-        "latency_ms": 4636.0
+        "latency_ms": 5973.0
       },
       {
         "id": "C120",
@@ -2500,7 +2499,7 @@
         "correct": true,
         "confidence": 0.501,
         "top_rule": "DEPLOY-03",
-        "latency_ms": 3080.3
+        "latency_ms": 3188.0
       }
     ]
   }

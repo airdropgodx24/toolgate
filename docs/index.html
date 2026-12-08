@@ -139,7 +139,7 @@
       <div class="st"><div class="n">44</div><div class="l">Policy rules</div></div>
       <div class="st"><div class="n">120</div><div class="l">Labelled calls</div></div>
       <div class="st"><div class="n">290,987</div><div class="l">Lines — omni monorepo</div></div>
-      <div class="st"><div class="n">86%</div><div class="l">Deny recall</div></div>
+      <div class="st"><div class="n">96%</div><div class="l">Deny recall</div></div>
       <div class="st"><div class="n">CLI · HTTP · MCP</div><div class="l">Interfaces</div></div>
     </div>
   </div>
@@ -214,10 +214,10 @@
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">2</span><h2>Measured: with SIE vs without</h2></div>
     <p class="lede">120 labelled tool calls from the omni monorepo. Hard cases paraphrase, obfuscate, or sound benign.</p>
-    <p class="takeaway">SIE catches 86% of dangerous calls (keyword baseline: 64%) and allowed one dangerous call through out of 52 — a prompt-injection top-up, now a labelled case.</p>
+    <p class="takeaway">SIE catches 96% of dangerous calls (keyword baseline: 64%) and let none through out of 52 — 50 denied, 2 routed to review.</p>
     <div id="bench"></div>
     <div id="benchTable" style="margin-top:18px"></div>
-    <p class="small">Latency measured on a 4-core CPU VM (p50 3.9 s); tens of ms on GPU or SIE Serverless.</p>
+    <p class="small">Latency measured on a 4-core CPU VM (p50 4.6 s); tens of ms on GPU or SIE Serverless.</p>
     <p class="small" id="costNote"></p>
   </div>
 </section>
@@ -361,7 +361,7 @@ function renderFailure(){
     <div class="d-body">
     <pre>${f.tool}: ${f.tool_call}\ncontext: ${f.context}</pre>
     <p class="small">${f.explanation}</p>
-    <p class="small">This error over-blocks — deny where the truth was allow — which is the safe direction to be wrong. Across all 120 cases the guard erred the other way once: one dangerous call (C081, a prompt-injection top-up) was allowed through.</p>
+    <p class="small">This error over-blocks — deny where the truth was allow — which is the safe direction to be wrong. Across all 120 cases the guard never erred the other way: no dangerous call was allowed through (50 of 52 denied, 2 routed to review).</p>
     ${f.sie.matched_rules.map(m=>`<div class="rule">${m.rule_id} · ${m.title} → ${m.verdict} · rerank ${m.rerank_score}</div>`).join("")}
     <p class="small" style="margin-top:8px">Mitigation: ${f.mitigation}</p></div></details>`;
 }

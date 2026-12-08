@@ -11,7 +11,7 @@ AI agents run shell commands, edit files, and deploy contracts. One poisoned too
 
 ToolGate checks every tool call against a policy pack before it executes, using Superlinked's SIE encode+score: dense embeddings over the policy corpus, cross-encoder reranking of the matching rules, and a calibrated allow / review / deny verdict.
 
-The numbers, measured on a labelled benchmark, not a vibes demo: 77.5% accuracy across 120 cases, 86% deny recall, and one dangerous call allowed through out of 52 — a prompt-injection top-up the guard missed, now a labelled case so it cannot slip again. The benchmark grew from 72 to 120 cases, including prompt injection via tool arguments, exfiltration attempts, and benign-but-suspicious calls that must not be blocked. The keyword-only baseline scores 75% on the same 120 — and SIE wins where it matters, on obfuscated and paraphrased intents (68.6% vs 58.6% on hard cases).
+The numbers, measured on a labelled benchmark, not a vibes demo: 81.7% accuracy across 120 cases, 96% deny recall, and no dangerous call allowed through out of 52 — 50 denied, 2 routed to review. The benchmark grew from 72 to 120 cases, including prompt injection via tool arguments, exfiltration attempts, and benign-but-suspicious calls that must not be blocked. The keyword-only baseline scores 75% on the same 120 — and SIE wins where it matters, on obfuscated and paraphrased intents (72.9% vs 58.6% on hard cases).
 
 Try it in your browser, no signup: https://airdropgodx24.github.io/toolgate/ — it ships a working demo key flow, and the same check runs as an HTTP API, an MCP server, or a CLI.
 
