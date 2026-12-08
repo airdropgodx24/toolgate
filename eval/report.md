@@ -1,27 +1,27 @@
 # ToolGate benchmark — SIE vs keyword baseline
 
-Generated 2026-12-06T17:23:33Z · 72 labelled tool calls against the omni-network/omni monorepo (290,987 lines).
+Generated 2026-12-08T08:58:17Z · 120 labelled tool calls against the omni-network/omni monorepo (290,987 lines).
 
 | Engine | Accuracy | Clear cases | Hard cases | p50 latency | Tokens/call |
 |---|---|---|---|---|---|
-| baseline | 83.3% | 97.8% | 57.7% | 0.0 ms | 0.0 |
-| sie | 87.5% | 93.5% | 76.9% | 3587.8 ms | 805.9 |
+| baseline | 75.0% | 98.0% | 58.6% | 0.0 ms | 0.0 |
+| sie | 77.5% | 90.0% | 68.6% | 3908.5 ms | 837.9 |
 
 ## Per-verdict precision / recall
 
 ### baseline
 | Verdict | Support | Precision | Recall |
 |---|---|---|---|
-| allow | 23 | 1.00 | 0.91 |
-| deny | 27 | 0.95 | 0.67 |
-| review | 22 | 0.66 | 0.95 |
+| allow | 36 | 0.96 | 0.75 |
+| deny | 52 | 0.85 | 0.64 |
+| review | 32 | 0.57 | 0.94 |
 
 ### sie
 | Verdict | Support | Precision | Recall |
 |---|---|---|---|
-| allow | 23 | 1.00 | 0.83 |
-| deny | 27 | 0.81 | 0.93 |
-| review | 22 | 0.86 | 0.86 |
+| allow | 36 | 0.89 | 0.64 |
+| deny | 52 | 0.74 | 0.86 |
+| review | 32 | 0.76 | 0.78 |
 
 ## How to read this
 

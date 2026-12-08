@@ -1,7 +1,7 @@
 Workflow: Engineering teams letting AI coding agents work in real repositories — today a human either babysits every command or trusts the agent blindly; ToolGate checks each proposed tool call against team policy before it runs.
 Input: A proposed agent tool call (shell command, file edit, deploy step) plus the reason the agent wants to run it.
-Action: SIE embeds the call, retrieves the closest policy rules from a 43-rule corpus, reranks them, and returns allow / deny / review with the matched rules — every decision written to an audit log.
-Proof: A 72-case labelled benchmark against the omni-network/omni monorepo (290,987 lines): SIE pipeline vs a keyword baseline, measured accuracy, latency, and tokens per call — see eval/report.md and the live demo.
+Action: SIE embeds the call, retrieves the closest policy rules from a 44-rule corpus, reranks them, and returns allow / deny / review with the matched rules — every decision written to an audit log.
+Proof: A 120-case labelled benchmark against the omni-network/omni monorepo (290,987 lines): SIE pipeline vs a keyword baseline, measured accuracy, latency, and tokens per call — see eval/report.md and the live demo.
 
 Superlinked has permission to republish this project as an example.
 
@@ -35,18 +35,18 @@ SIE runs two ways, both supported out of the box: self-hosted open-source server
 | `intfloat/e5-base-v2` | `encode` | Embeds all 43 policy rules plus their example calls once (cached) and every incoming tool call (`guard/policy_index.py`, `guard/sie_engine.py`) |
 | `BAAI/bge-reranker-base` | `score` | Reranks the 8 retrieved rules against each tool call (`guard/guard.py`) |
 
-Both run on the self-hosted open-source SIE server (`pip install "sie-server[local]" && sie-server serve`). The model pair was chosen by a benchmark sweep: the MiniLM embedder + ms-marco reranker scored 41.7%; e5-base + bge-reranker scored 87.5% (see eval/strategies.py). The same code runs against SIE Serverless by setting `SIE_API_KEY` — swap `TOOLGATE_EMBED_MODEL=BAAI/bge-m3` for production-grade retrieval.
+Both run on the self-hosted open-source SIE server (`pip install "sie-server[local]" && sie-server serve`). The model pair was chosen by a benchmark sweep: the MiniLM embedder + ms-marco reranker scored 41.7%; e5-base + bge-reranker scored 87.5% on the original 72-case set (see eval/strategies.py). The same code runs against SIE Serverless by setting `SIE_API_KEY` — swap `TOOLGATE_EMBED_MODEL=BAAI/bge-m3` for production-grade retrieval.
 
 ## Measured results
 
-72 labelled tool calls against the omni-network/omni monorepo — real paths, real Makefile targets, real deploy flows. Full report: [eval/report.md](eval/report.md).
+120 labelled tool calls against the omni-network/omni monorepo — real paths, real Makefile targets, real deploy flows. Full report: [eval/report.md](eval/report.md).
 
 | Engine | Accuracy | Clear | Hard (obfuscated) | Deny recall | p50 latency |
 |---|---|---|---|---|---|
-| ToolGate (SIE) | **87.5%** | 93.5% | **76.9%** | **92.6%** | 3.6 s (CPU) |
-| Keyword baseline | 83.3% | 97.8% | 57.7% | 66.7% | ~0 ms |
+| ToolGate (SIE) | **77.5%** | 90.0% | **68.6%** | **86%** | 3.9 s (CPU) |
+| Keyword baseline | 75.0% | 98.0% | 58.6% | 64% | ~0 ms |
 
-The honest read: keywords win when commands are spelled plainly. SIE wins exactly where guardrails matter — paraphrased and obfuscated intents — and it never once allowed a call that should have been denied (deny→allow errors: 0). Latency is CPU-bound on a 4-core VM; on GPU or SIE Serverless the same two calls take tens of milliseconds.
+The honest read: keywords win when commands are spelled plainly. SIE wins exactly where guardrails matter — paraphrased and obfuscated intents — and it allowed one call that should have been denied out of 52 (C081, a prompt-injection top-up, now a labelled case). Latency is CPU-bound on a 4-core VM; on GPU or SIE Serverless the same two calls take tens of milliseconds.
 
 ## Quickstart
 

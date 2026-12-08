@@ -52,6 +52,23 @@ class TestKeyStore(unittest.TestCase):
         # Revoked keys still listed, marked revoked.
         self.assertTrue(self.store.find(record.id).revoked)
 
+    def test_reload_picks_up_external_revoke(self):
+        # Regression: a long-running server holds a stale in-memory copy.
+        # A revoke issued by a separate CLI process must take effect after
+        # load(), and a later record_use() must not silently un-revoke it.
+        record, plaintext = self.store.create("acme", "starter")
+        server_store = KeyStore(self.path)  # stale copy, as the server holds
+        self.assertIsNotNone(server_store.verify(plaintext))
+        self.store.revoke(record.id)  # the CLI process revokes
+        self.assertIsNotNone(server_store.verify(plaintext))  # stale: still sees it
+        server_store.load()  # the server reloads before authenticating
+        self.assertIsNone(server_store.verify(plaintext))
+        # A record_use on the reloaded store must keep the revoke on disk.
+        key = server_store.find(record.id)
+        RateLimiter().record_use(server_store, key)
+        reloaded = KeyStore(self.path)
+        self.assertTrue(reloaded.find(record.id).revoked)
+
     def test_find_by_prefix(self):
         record, _ = self.store.create("acme", "starter")
         self.assertEqual(self.store.find(record.prefix).id, record.id)

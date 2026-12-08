@@ -83,7 +83,15 @@ def cmd_serve(args) -> int:
             self.wfile.write(body)
 
         def _authenticate(self):
-            """Return the ApiKey for this request, or send 401 and return None."""
+            """Return the ApiKey for this request, or send 401 and return None.
+
+            Reloads the key file on every authenticated request: the server
+            is long-running, and a revoke issued by a separate CLI process
+            must take effect immediately — without this, record_use() would
+            save the server's stale in-memory copy and silently un-revoke
+            the key.
+            """
+            store.load()
             presented = ""
             authz = self.headers.get("Authorization", "")
             if authz.lower().startswith("bearer "):
