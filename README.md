@@ -65,13 +65,36 @@ python -m guard.cli check --tool bash --call "rm -rf contracts/src"
 python -m guard.cli eval
 
 # 5. Serve the HTTP API or the MCP server for your agent
-python -m guard.cli serve --port 8090
+toolgate keys create --name demo --plan demo --demo   # one-time: copy the key
+toolgate serve --port 8090                            # POST /check with Authorization: Bearer <key>
 python -m guard.cli mcp
 ```
 
 ## How an agent uses it
 
 ToolGate ships an MCP server exposing one tool, `check_tool_call`. A coding agent calls it before executing anything; on `deny` it stops, on `review` it asks a human, on `allow` it proceeds. The same check is available as a CLI (exit codes for shell gating) and a localhost HTTP API (`POST /check`).
+
+## Hosted API: keys, limits, pricing
+
+The HTTP API takes API keys. Keys are generated server-side, shown once, and stored only as SHA-256 hashes (`data/api_keys.json`, gitignored). Every `POST /check` must carry one (`Authorization: Bearer <key>` or `X-API-Key`), and each key has its own rate limit and monthly quota. Responses carry `X-RateLimit-Limit/Remaining/Reset`; over the limit you get 429 with `Retry-After`. `GET /v1/usage` reports a key's plan and usage. `/health` stays open.
+
+```bash
+toolgate keys create --name acme --plan starter   # prints the key ONCE — copy it now
+toolgate keys list                                # prefixes only, never full keys
+toolgate keys revoke <id or prefix>               # key stops working immediately
+toolgate serve --port 8090                        # auth on by default; --no-auth for local dev only
+```
+
+| Plan | Price | Checks / month | Rate limit |
+|---|---|---|---|
+| Demo | $0 | 100 | 10/min |
+| Starter | $19/mo | 10,000 (+$0.001/check over) | 60/min |
+| Team | $99/mo | 100,000 (+$0.0005/check over) | 300/min |
+| Self-host license | $499 one-time | Unlimited, your own infra | — |
+
+Policy packs are $49 each (EVM Deploy, Solana/Anchor, Secrets Hygiene, CI Safety); Team includes all four. Full pricing and how to get a key (manual email issue for now — no payment processor yet): [docs/pricing.html](https://airdropgodx24.github.io/toolgate/pricing.html).
+
+Try it free: the [live demo](https://airdropgodx24.github.io/toolgate/) mints a demo key in your browser and lets you check a call against any ToolGate server you run.
 
 ## Safety design
 
@@ -85,9 +108,11 @@ ToolGate ships an MCP server exposing one tool, `check_tool_call`. A coding agen
 
 ```
 guard/            SIE wrapper, policy index, verdict pipeline, baseline, CLI, MCP server
-data/             policies.json (43 rules), cases.jsonl (72 labelled calls), audit.jsonl
-eval/             run_eval.py, results.json, report.md
-docs/             static demo site (GitHub Pages)
+guard/auth.py     API keys (hashed storage), per-key rate limits + monthly quotas
+data/             policies.json (44 rules), cases.jsonl (120 labelled calls), audit.jsonl
+eval/             run_eval.py, results.json, report.md, add_cases_v2.py (the 48 new cases)
+tests/            test_auth.py (stdlib unittest: keys, hashing, limits, quotas)
+docs/             static demo site (GitHub Pages): index.html, pricing.html, how-to.html
 devfolio-submission.md
 demo-video-script.md
 ```

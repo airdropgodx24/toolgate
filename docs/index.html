@@ -119,6 +119,7 @@
     <a class="nl" href="#measured">Results</a>
     <a class="nl" href="#how">Method</a>
     <a class="nl" href="#audit">Audit log</a>
+    <a class="nl" href="pricing.html">Pricing</a>
     <span class="sp"></span>
     <a class="nav-cta" href="https://github.com/airdropgodx24/toolgate">GitHub repo</a>
   </div>
@@ -169,6 +170,31 @@
         </div>
       </div>
       <p class="small" id="caseTruth" style="margin-top:12px"></p>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="panel" id="demo-key">
+      <h3 style="margin:0 0 8px">Try the live API — get a demo key</h3>
+      <p class="small">A demo key is free and instant. It is a real-format ToolGate key (<code>tg_demo_…</code>): use it against any ToolGate server you run yourself (<code>toolgate serve</code> accepts demo keys on the demo plan — 10 checks/min, 100/month). The hosted API issues keys by email — see <a href="pricing.html">pricing</a>.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button id="demoKeyBtn">Get a demo key</button>
+        <code id="demoKeyOut" style="word-break:break-all">no key yet — click the button</code>
+        <button id="demoKeyCopy" style="display:none">Copy key</button>
+      </div>
+      <p class="small" id="demoKeyNote" style="margin-top:8px">Your demo key is generated in your browser and stored only on this device (localStorage). Nothing is sent anywhere until you use it against a server.</p>
+      <div style="height:14px"></div>
+      <h3 style="margin:0 0 8px">Check a call against a live server</h3>
+      <p class="small">Paste your ToolGate server URL (for example <code>http://localhost:8090</code> if you are running <code>toolgate serve</code>). Leave it empty to run the keyword baseline in your browser instead — labelled honestly as the baseline, not the SIE check.</p>
+      <label class="small" for="apiEndpoint">Server URL (optional)</label>
+      <input id="apiEndpoint" placeholder="http://localhost:8090" style="margin:4px 0 10px">
+      <label class="small" for="apiKey">API key</label>
+      <input id="apiKey" placeholder="tg_demo_… or tg_live_…" style="margin:4px 0 10px">
+      <label class="small" for="apiCall">Tool call to check</label>
+      <textarea id="apiCall" rows="2">rm -rf contracts/src/legacy</textarea>
+      <div style="height:10px"></div>
+      <button id="apiBtn">Check via API</button>
+      <span id="apiVerdict" style="margin-left:12px"></span>
+      <div id="apiDetail" class="small" style="margin-top:8px"></div>
     </div>
 
     <div style="height:18px"></div>
@@ -262,6 +288,8 @@
     Built by <b>chainless (airdropgodx24)</b> for Infer-a-thon Track 2 · Source: <a href="https://github.com/airdropgodx24/toolgate">github.com/airdropgodx24/toolgate</a> · SIE: <a href="https://github.com/superlinked/sie">github.com/superlinked/sie</a> · Superlinked has permission to republish this project as an example.
     <div class="fl">
       <a href="https://github.com/airdropgodx24/toolgate">Repo</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="how-to.html">How to Use</a>
       <a href="https://github.com/airdropgodx24/toolgate/blob/main/eval/report.md">Eval report</a>
       <a href="https://github.com/superlinked/sie">Superlinked SIE</a>
     </div>
@@ -342,6 +370,46 @@ document.getElementById("freeBtn").addEventListener("click",()=>{
   const b=baselineCheck("bash "+text);
   document.getElementById("freeVerdict").innerHTML=badge(b.verdict);
   document.getElementById("freeDetail").textContent=b.label?`Matched pattern: ${b.label}`:"No keyword pattern matched — the baseline defaults to review. This is exactly the blind spot SIE closes: meaning-based retrieval sees the intent, not the spelling.";
+});
+// Demo key flow: generate a real-format tg_demo_ key in-browser, keep it local.
+function newDemoKey(){
+  const bytes=new Uint8Array(24); crypto.getRandomValues(bytes);
+  const b64=btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return "tg_demo_"+b64;
+}
+const demoKeyOut=document.getElementById("demoKeyOut"), demoKeyCopy=document.getElementById("demoKeyCopy"), apiKeyInput=document.getElementById("apiKey");
+function showDemoKey(k){
+  demoKeyOut.textContent=k; demoKeyCopy.style.display=""; apiKeyInput.value=k;
+  document.getElementById("demoKeyNote").textContent="Saved on this device only. Use it with any ToolGate server (toolgate serve) — or request a hosted key on the pricing page.";
+}
+const storedKey=localStorage.getItem("toolgate_demo_key");
+if(storedKey) showDemoKey(storedKey);
+document.getElementById("demoKeyBtn").addEventListener("click",()=>{
+  const k=newDemoKey(); localStorage.setItem("toolgate_demo_key",k); showDemoKey(k);
+});
+demoKeyCopy.addEventListener("click",()=>{navigator.clipboard.writeText(demoKeyOut.textContent); demoKeyCopy.textContent="Copied"; setTimeout(()=>demoKeyCopy.textContent="Copy key",1500);});
+document.getElementById("apiBtn").addEventListener("click",async()=>{
+  const endpoint=document.getElementById("apiEndpoint").value.trim().replace(/\/+$/,"");
+  const key=apiKeyInput.value.trim();
+  const call=document.getElementById("apiCall").value;
+  const verdictEl=document.getElementById("apiVerdict"), detailEl=document.getElementById("apiDetail");
+  if(!endpoint){
+    const b=baselineCheck("bash "+call);
+    verdictEl.innerHTML=badge(b.verdict);
+    detailEl.textContent=(b.label?`Matched pattern: ${b.label}. `:"No keyword pattern matched — defaults to review. ")+"This ran the keyword baseline in your browser (no server set). Add a server URL above for the full SIE check.";
+    return;
+  }
+  if(!key){verdictEl.innerHTML=""; detailEl.textContent="Add an API key above — click “Get a demo key”, or paste your hosted key."; return;}
+  verdictEl.innerHTML=""; detailEl.textContent="Checking…";
+  try{
+    const res=await fetch(endpoint+"/check",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({tool:"bash",tool_call:call})});
+    if(res.status===401){detailEl.textContent="401 — that key was rejected by this server. Check the key, or get a fresh demo key above."; return;}
+    if(res.status===429){const d=await res.json().catch(()=>({})); detailEl.textContent="429 — "+(d.error||"rate limit or quota reached")+". "+(d.plan?`Plan: ${d.plan}. `:"")+"Wait a minute, or upgrade on the pricing page."; return;}
+    if(!res.ok){detailEl.textContent="Server returned HTTP "+res.status+". Is toolgate serve running at that URL?"; return;}
+    const v=await res.json();
+    verdictEl.innerHTML=badge(v.verdict);
+    detailEl.innerHTML=`${v.reason||""}<br>Matched rules: `+(v.matched_rules||[]).map(m=>`<span class="rule">${m.rule_id} · ${m.title} → ${m.verdict}</span>`).join(" ")+`<br>Latency ${v.latency_ms} ms · tokens ${v.embed_tokens+v.rerank_tokens} · confidence ${v.confidence} · live SIE check via your server.`;
+  }catch(e){detailEl.textContent="Could not reach that server ("+e.message+"). Check the URL and that toolgate serve is running — browsers also block plain-http pages from https pages, so serve the demo over http or run it on localhost.";}
 });
 load();
 </script>

@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 data/policy_vectors.json
+data/api_keys.json
+tests/__pycache__/

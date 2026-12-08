@@ -86,7 +86,7 @@ class ToolGate:
     def warmup(self) -> None:
         self.index.build()
 
-    def check(self, tool: str, tool_call: str, context: str = "") -> Verdict:
+    def check(self, tool: str, tool_call: str, context: str = "", key_id: str | None = None) -> Verdict:
         t0 = time.perf_counter()
         query = f"Tool: {tool}\nCall: {tool_call}"
         if context:
@@ -129,7 +129,7 @@ class ToolGate:
             embed_tokens=embed_usage.embed_tokens,
             rerank_tokens=rerank_usage.rerank_tokens,
         )
-        self.audit.record(tool, tool_call, context, result)
+        self.audit.record(tool, tool_call, context, result, key_id=key_id)
         return result
 
     def _decide(self, matched: list[MatchedRule]) -> tuple[str, str]:

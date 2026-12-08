@@ -15,7 +15,7 @@ class AuditLog:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
-    def record(self, tool: str, tool_call: str, context: str, verdict) -> None:
+    def record(self, tool: str, tool_call: str, context: str, verdict, key_id: str | None = None) -> None:
         entry = {
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "tool": tool,
@@ -40,6 +40,9 @@ class AuditLog:
             "rerank_tokens": verdict.rerank_tokens,
             "engine": verdict.engine,
         }
+        if key_id is not None:
+            # The key's id only — never the key itself.
+            entry["key_id"] = key_id
         with self.path.open("a") as fh:
             fh.write(json.dumps(entry) + "\n")
 
